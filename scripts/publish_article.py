@@ -25,7 +25,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = "https://www.dinoilievski.com"
+SITE = "https://dinoilievski.com"
 AUTHOR_HANDLE = "realkdi"
 
 PAGE_TEMPLATE = """<!DOCTYPE html>
@@ -41,13 +41,13 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
   <meta property="og:description" content="%%DESCRIPTION%%">
   <meta property="og:type" content="article">
   <meta property="og:url" content="%%CANONICAL%%">
-  <meta property="og:image" content="https://www.dinoilievski.com/og.png">
+  <meta property="og:image" content="https://dinoilievski.com/og.png">
   <meta property="article:published_time" content="%%DATE_ISO%%">
   <meta property="article:author" content="Dino Ilievski">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="%%TITLE%%">
   <meta name="twitter:description" content="%%DESCRIPTION%%">
-  <meta name="twitter:image" content="https://www.dinoilievski.com/og.png">
+  <meta name="twitter:image" content="https://dinoilievski.com/og.png">
   <meta name="author" content="Dino Ilievski">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
