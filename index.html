@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Princeps · Dino Ilievski</title>
-  <meta name="description" content="Princeps is a show where Dino Ilievski asks founders and the people building technology one question: how is this meaningful to humans?">
+  <meta name="description" content="Princeps is a show where Dino Ilievski asks founders and the people building technology one question: how is this meaningful to humans? Premieres January 8, 2027.">
   <meta name="author" content="Dino Ilievski">
   <link rel="canonical" href="https://www.dinoilievski.com/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:title" content="Princeps · Dino Ilievski">
-  <meta property="og:description" content="Princeps is a show where Dino Ilievski asks founders and the people building technology one question: how is this meaningful to humans?">
+  <meta property="og:description" content="Princeps is a show where Dino Ilievski asks founders and the people building technology one question: how is this meaningful to humans? Premieres January 8, 2027.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.dinoilievski.com/">
   <meta property="og:image" content="https://www.dinoilievski.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Princeps · Dino Ilievski">
-  <meta name="twitter:description" content="Princeps is a show where Dino Ilievski asks founders and the people building technology one question: how is this meaningful to humans?">
+  <meta name="twitter:description" content="Princeps is a show where Dino Ilievski asks founders and the people building technology one question: how is this meaningful to humans? Premieres January 8, 2027.">
   <meta name="twitter:image" content="https://www.dinoilievski.com/og.png">
   <script type="application/ld+json">
   {
@@ -29,15 +29,16 @@
         "email": "mailto:dino.ilievski@gmail.com",
         "jobTitle": "Host of Princeps",
         "sameAs": [
-          "https://x.com/realkdi",
-          "https://linkedin.com/in/realkdi"
+          "https://x.com/realkdi"
         ]
       },
       {
         "@type": "CreativeWorkSeries",
+        "@id": "https://www.dinoilievski.com/#show",
         "name": "Princeps",
         "description": "Princeps is a show where Dino Ilievski asks founders and the people building technology one question: how is this meaningful to humans?",
         "url": "https://www.dinoilievski.com/#show",
+        "startDate": "2027-01-08",
         "author": { "@id": "https://www.dinoilievski.com/#dino" }
       }
     ]
@@ -45,12 +46,18 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #FBF9F5;
+      --bg-deep: #F3EEE5;
       --ink: #1C1A17;
       --ink-soft: #5C574F;
+      --rule: #E2DBCF;
+      --accent: #9A3B1E;
+      --measure: 40rem;
+      --serif: Newsreader, Georgia, serif;
+      --sans: Inter, system-ui, sans-serif;
     }
 
     * {
@@ -60,18 +67,23 @@
     }
 
     html {
-      scroll-behavior: smooth;
       background: var(--bg);
       overflow-x: clip;
+      scroll-behavior: smooth;
+      scroll-padding-top: 1.5rem;
       -webkit-text-size-adjust: 100%;
       text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
     }
 
     body {
       min-height: 100vh;
       background: var(--bg);
       color: var(--ink);
-      font-family: Inter, system-ui, sans-serif;
+      font-family: var(--sans);
       font-size: 17px;
       line-height: 1.65;
       overflow-wrap: break-word;
@@ -86,42 +98,52 @@
       text-underline-offset: 0.18em;
     }
 
+    a:hover {
+      color: var(--accent);
+    }
+
     a:focus-visible {
       outline: 1px solid var(--ink);
       outline-offset: 4px;
     }
 
     .wrap {
-      max-width: 34rem;
+      max-width: var(--measure);
       margin: 0 auto;
-      padding-inline: clamp(1.5rem, 6.5vw, 1.75rem);
+      padding-inline: clamp(1.25rem, 6vw, 2rem);
+    }
+
+    /* Header */
+
+    .site-header {
+      border-top: 6px solid var(--ink);
     }
 
     .header-inner {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 20px 32px;
+      gap: 12px 32px;
       flex-wrap: wrap;
-      padding-top: 48px;
+      padding-top: 2rem;
     }
 
     .brand {
-      font-family: Newsreader, Georgia, serif;
-      font-size: 1.35rem;
+      font-family: var(--serif);
+      font-size: 1.3rem;
       font-weight: 500;
       letter-spacing: -0.02em;
       text-decoration: none;
     }
 
-    .socials {
+    .nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 22px;
+      gap: 4px 22px;
       list-style: none;
     }
 
-    .socials a {
+    .nav a {
       display: inline-block;
       font-size: 0.9rem;
       color: var(--ink-soft);
@@ -130,84 +152,283 @@
       line-height: 1.3;
     }
 
-    .email-short {
-      display: none;
-    }
-
-    .socials a:hover {
+    .nav a:hover {
       color: var(--ink);
     }
 
-    main.wrap {
-      padding-top: 7.5rem;
-      padding-bottom: 4.5rem;
+    /* Hero */
+
+    .hero {
+      padding-top: clamp(4rem, 13vw, 7.5rem);
+    }
+
+    .kicker {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .kicker .mark {
+      color: var(--accent);
     }
 
     h1 {
-      font-family: Newsreader, Georgia, serif;
-      font-size: 2rem;
+      margin-top: 1rem;
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 9vw, 4rem);
       font-weight: 500;
-      letter-spacing: -0.025em;
-      line-height: 1.25;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
     }
 
     .lead {
-      margin-top: 1.1rem;
+      margin-top: 1.4rem;
+      max-width: 32rem;
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      line-height: 1.45;
       color: var(--ink-soft);
+    }
+
+    /* Premiere card */
+
+    .premiere {
+      margin-top: 2.75rem;
+      padding: 1.5rem 1.6rem 1.6rem;
+      background: var(--bg-deep);
+      border-left: 3px solid var(--accent);
+    }
+
+    .premiere-label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .premiere-date {
+      margin-top: 0.4rem;
+      font-family: var(--serif);
+      font-size: clamp(1.6rem, 5.5vw, 2rem);
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+
+    .premiere-what {
+      margin-top: 0.35rem;
+      color: var(--ink-soft);
+    }
+
+    .premiere-what em {
+      color: var(--ink);
+    }
+
+    .countdown {
+      margin-top: 0.9rem;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .countdown[hidden] {
+      display: none;
     }
 
     .ctas {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 22px;
-      margin-top: 1.5rem;
+      gap: 12px 26px;
+      margin-top: 1.75rem;
       list-style: none;
     }
 
     .ctas a {
       font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .ctas a::after {
+      content: " \2192";
+    }
+
+    /* Sections */
+
+    main.wrap {
+      padding-bottom: 2rem;
     }
 
     section {
-      margin-top: 5.5rem;
+      margin-top: 6rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--rule);
     }
 
     h2 {
-      margin-bottom: 1.1rem;
-      font-size: 0.95rem;
-      font-weight: 400;
+      margin-bottom: 1.5rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
       color: var(--ink-soft);
     }
 
+    .section-title {
+      margin-bottom: 1rem;
+      font-family: var(--serif);
+      font-size: clamp(1.6rem, 5vw, 2rem);
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+
     .prose p + p {
-      margin-top: 0.7rem;
+      margin-top: 0.8rem;
     }
 
-    .work-list {
-      margin: 0;
-      padding-left: 1.15rem;
+    /* Episodes */
+
+    .episodes {
+      margin-top: 2.25rem;
+      list-style: none;
     }
 
-    .work-list li + li {
-      margin-top: 0.85rem;
+    .episode {
+      display: grid;
+      grid-template-columns: 3.25rem 1fr;
+      gap: 0 1rem;
+      align-items: baseline;
     }
 
-    .work-list strong {
-      font-weight: 600;
+    .episode + .episode {
+      margin-top: 1.75rem;
     }
 
-    .work-closing {
-      margin-top: 1.1rem;
+    .episode-num {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      font-weight: 500;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
     }
 
-    .podcast-title {
-      margin-bottom: 0.5rem;
-      font-family: Newsreader, Georgia, serif;
-      font-size: 1.2rem;
+    .episode-title {
+      font-family: var(--serif);
+      font-size: 1.35rem;
       font-weight: 500;
       letter-spacing: -0.02em;
-      line-height: 1.35;
+      line-height: 1.3;
     }
+
+    .episode-desc {
+      margin-top: 0.3rem;
+      color: var(--ink-soft);
+    }
+
+    .episode-meta {
+      margin-top: 0.35rem;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+
+    .tag {
+      display: inline-block;
+      margin-right: 0.5rem;
+      padding: 0.05rem 0.5rem;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .format {
+      margin-top: 2.25rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      list-style: none;
+    }
+
+    .format li {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    .format strong {
+      display: block;
+      margin-bottom: 0.2rem;
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* Channels */
+
+    .channels {
+      list-style: none;
+    }
+
+    .channels li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding-block: 0.8rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .channels li:first-child {
+      border-top: 1px solid var(--rule);
+    }
+
+    .channel-name {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+
+    .channel-what {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      text-align: right;
+    }
+
+    /* Manifesto */
+
+    .pull {
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 5vw, 1.9rem);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    .pull + .prose {
+      margin-top: 1.5rem;
+    }
+
+    .closing-line {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+
+    .more {
+      margin-top: 1.5rem;
+      font-weight: 500;
+    }
+
+    /* Writing and projects */
 
     .articles {
       list-style: none;
@@ -222,9 +443,21 @@
       text-decoration: none;
     }
 
+    .articles a:hover {
+      color: inherit;
+    }
+
     .articles a:hover .article-title {
-      text-decoration: underline;
-      text-underline-offset: 0.18em;
+      color: var(--accent);
+    }
+
+    .article-title {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
     }
 
     .article-desc {
@@ -234,108 +467,116 @@
       color: var(--ink-soft);
     }
 
-    .article-title {
-      display: block;
-      font-family: Newsreader, Georgia, serif;
-      font-size: 1.2rem;
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      line-height: 1.35;
-    }
-
-    .channels {
-      list-style: none;
-    }
-
-    .channels li + li {
-      margin-top: 0.7rem;
-    }
-
-    .channels .soon {
-      color: var(--ink-soft);
-    }
-
-    .channel-name {
-      font-weight: 500;
-    }
-
-    .channel-what {
-      color: var(--ink-soft);
-    }
-
-    .pull {
-      font-family: Newsreader, Georgia, serif;
-      font-size: 1.2rem;
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      line-height: 1.4;
-    }
-
     time {
       display: block;
       margin-top: 0.35rem;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       color: var(--ink-soft);
+    }
+
+    /* Footer */
+
+    .site-footer {
+      margin-top: 6rem;
+      padding-block: 2.5rem max(3rem, calc(2rem + env(safe-area-inset-bottom)));
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .footer-line {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 22px;
+      margin-top: 1.25rem;
+      list-style: none;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a {
+      color: #D9D2C5;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--bg);
+      text-decoration: underline;
+    }
+
+    .site-footer a:focus-visible {
+      outline-color: var(--bg);
     }
 
     @media (max-width: 720px) {
       .header-inner {
         flex-direction: column;
         align-items: flex-start;
-        gap: 10px;
+        gap: 6px;
         padding-top: max(1.5rem, env(safe-area-inset-top));
       }
 
-      .brand {
-        font-size: 1.25rem;
+      .nav {
+        gap: 0 1.15rem;
       }
 
-      .socials {
-        width: 100%;
-        gap: 0.15rem 1.25rem;
-      }
-
-      .socials a {
-        padding-block: 0.55rem;
-      }
-
-      .email-full {
-        display: none;
-      }
-
-      .email-short {
-        display: inline;
-      }
-
-      main.wrap {
-        padding-top: 4.25rem;
-        padding-bottom: max(4rem, calc(2.5rem + env(safe-area-inset-bottom)));
-      }
-
-      h1 {
-        font-size: clamp(1.45rem, 6.5vw, 1.7rem);
+      .nav a {
+        padding-block: 0.5rem;
       }
 
       .lead {
-        font-size: 1rem;
+        font-size: 1.15rem;
+      }
+
+      .premiere {
+        padding: 1.25rem 1.2rem 1.35rem;
       }
 
       .ctas {
         flex-direction: column;
-        align-items: flex-start;
-        gap: 0.15rem;
+        gap: 0.2rem;
       }
 
       .ctas a {
-        padding-block: 0.45rem;
-      }
-
-      .article-title {
-        font-size: 1.1rem;
+        display: inline-block;
+        padding-block: 0.4rem;
       }
 
       section {
-        margin-top: 3.75rem;
+        margin-top: 4.25rem;
+      }
+
+      .format {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .episode {
+        grid-template-columns: 2.5rem 1fr;
+        gap: 0 0.75rem;
+      }
+
+      .episode-num {
+        font-size: 1.35rem;
+      }
+
+      .channels li {
+        flex-direction: column;
+        gap: 0.1rem;
+      }
+
+      .channel-what {
+        text-align: left;
+      }
+
+      .site-footer {
+        margin-top: 4.5rem;
       }
     }
   </style>
@@ -344,69 +585,101 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#top">Dino Ilievski</a>
-      <ul class="socials">
+      <ul class="nav">
+        <li><a href="#episodes">Episodes</a></li>
         <li><a href="#watch">Watch</a></li>
-        <li><a href="#guests">Come on the show</a></li>
+        <li><a href="#manifesto">Manifesto</a></li>
+        <li><a href="#guests">Be a guest</a></li>
         <li><a href="https://x.com/realkdi" target="_blank" rel="noopener">X</a></li>
-        <li><a href="https://linkedin.com/in/realkdi" target="_blank" rel="noopener">LinkedIn</a></li>
       </ul>
     </div>
   </header>
 
   <main class="wrap" id="top">
-    <h1>How is this meaningful to humans?</h1>
-    <p class="lead">I ask founders and the people building technology one question. Princeps is the show where they answer it.</p>
-    <ul class="ctas">
-      <li><a href="#watch">Watch the show</a></li>
-      <li><a href="#guests">Come on the show</a></li>
-      <li><a href="writing/no-grain-doles.html">Read the manifesto</a></li>
-    </ul>
+    <div class="hero" id="show">
+      <p class="kicker"><span class="mark">Princeps</span> · a show by Dino Ilievski</p>
+      <h1>How is this meaningful to humans?</h1>
+      <p class="lead">I ask founders and the people building technology one question. Princeps is the show where they answer it.</p>
 
-    <section id="show">
-      <h2>The show</h2>
-      <p class="podcast-title">Princeps</p>
-      <div class="prose">
-        <p>Long conversations with the people building what comes next. Not the roadmap, not the round. What it means for the people who will live with it.</p>
-        <p>Every founder has a pitch for investors. Few have an answer for their grandmother. That answer is what I'm after.</p>
-        <p>A new long episode every Tuesday, with shorts and essays through the week. The first episode, <em>No Grain Doles</em>, airs Tuesday, December 1.</p>
+      <div class="premiere">
+        <p class="premiere-label">Premieres</p>
+        <p class="premiere-date">Friday, January 8, 2027</p>
+        <p class="premiere-what">Episode 1: <em>No Grain Doles</em></p>
+        <p class="countdown" id="countdown" hidden></p>
       </div>
+
+      <ul class="ctas">
+        <li><a href="https://x.com/realkdi" target="_blank" rel="noopener">Follow on X for the premiere</a></li>
+        <li><a href="#guests">Come on the show</a></li>
+      </ul>
+    </div>
+
+    <section id="episodes">
+      <h2>Episodes</h2>
+      <p class="section-title">Not the roadmap, not the round.</p>
+      <div class="prose">
+        <p>Long conversations with the people building what comes next, about what it means for the people who will live with it. Every founder has a pitch for investors. Few have an answer for their grandmother. That answer is what I'm after.</p>
+      </div>
+
+      <ul class="episodes">
+        <!-- Newest first. To add an episode, copy an <li class="episode"> block, bump the number,
+             and wrap the title in a link to the episode once it is live. -->
+        <li class="episode">
+          <span class="episode-num">01</span>
+          <div>
+            <p class="episode-title">No Grain Doles</p>
+            <p class="episode-desc">Rome kept a million people quiet with bread and circuses. The first episode asks whether we are building the new version in our own labs.</p>
+            <p class="episode-meta"><span class="tag">Coming</span>January 8, 2027</p>
+          </div>
+        </li>
+      </ul>
+
+      <ul class="format">
+        <li><strong>Long episodes</strong>Full conversations, 60 to 90 minutes, every week.</li>
+        <li><strong>Shorts</strong>The moments that matter, through the week.</li>
+        <li><strong>Essays</strong>The ideas behind each episode, written down.</li>
+      </ul>
     </section>
 
     <section id="watch">
       <h2>Watch and listen</h2>
       <ul class="channels">
-        <!-- TODO before launch: replace each "soon" item with a link once the channel URL is final. -->
-        <li class="soon"><span class="channel-name">YouTube</span> <span class="channel-what">· full episodes and shorts · from Dec 1</span></li>
-        <li class="soon"><span class="channel-name">Podcast apps</span> <span class="channel-what">· audio episodes · from Dec 1</span></li>
-        <li class="soon"><span class="channel-name">TikTok</span> <span class="channel-what">· shorts · from Dec 1</span></li>
-        <li><a class="channel-name" href="https://x.com/realkdi" target="_blank" rel="noopener">X</a> <span class="channel-what">· essays and articles</span></li>
+        <!-- Replace each channel name with a link once its URL is live. -->
+        <li><span class="channel-name">YouTube</span> <span class="channel-what">Full episodes and shorts · from January 8</span></li>
+        <li><span class="channel-name">Podcast apps</span> <span class="channel-what">Audio episodes · from January 8</span></li>
+        <li><span class="channel-name">TikTok</span> <span class="channel-what">Shorts · from January 8</span></li>
+        <li><a class="channel-name" href="https://x.com/realkdi" target="_blank" rel="noopener">X</a> <span class="channel-what">Essays and articles · now</span></li>
       </ul>
     </section>
 
     <section id="manifesto">
       <h2>What I believe</h2>
+      <p class="pull">Rome kept a million people quiet with bread and circuses. We are building the new bread and circuses in our own labs.</p>
       <div class="prose">
-        <p class="pull">Rome kept a million people quiet with bread and circuses. We are building the new bread and circuses in our own labs.</p>
         <p>Feeds that choose for us, assistants that think for us, and a future where AI does the work and a monthly check covers the rest. I refuse it. A safety net is fine. A hammock is not.</p>
         <p>Not all struggle is sacred. Disease, hunger and needless suffering ennoble no one, and technology should end them without apology. But the struggle to learn, to build, to choose, to master something hard is what makes us who we are. Erase the first and you free people. Erase the second and you empty them.</p>
-        <p>Good AI pushes us into harder struggles. Bad AI takes ours away.</p>
-        <p><a href="writing/no-grain-doles.html">Read the manifesto: <em>No Grain Doles</em></a></p>
+        <p class="closing-line">Good AI pushes us into harder struggles. Bad AI takes ours away.</p>
       </div>
+      <p class="more"><a href="writing/no-grain-doles.html">Read the manifesto: <em>No Grain Doles</em></a></p>
     </section>
 
     <section id="guests">
       <h2>Come on the show</h2>
+      <p class="section-title">The most thoughtful founder, not the most famous one.</p>
       <div class="prose">
-        <p>If you build technology and you've thought hard about what it means for people, I want to talk to you. You don't need to be famous. I'm looking for the most thoughtful founder, not the most famous one.</p>
+        <p>If you build technology and you've thought hard about what it means for people, I want to talk to you. You don't need to be famous.</p>
         <p>The conversation runs 60 to 90 minutes, filmed, in person or remote. You get three or four questions ahead of time and nothing else to prepare.</p>
-        <p><a href="mailto:dino.ilievski@gmail.com?subject=Princeps%20guest">Write to me</a>. Know someone who belongs on the show? <a href="mailto:dino.ilievski@gmail.com?subject=Princeps%20guest%20suggestion">Tell me who</a>.</p>
       </div>
+      <ul class="ctas">
+        <li><a href="mailto:dino.ilievski@gmail.com?subject=Princeps%20guest">Write to me</a></li>
+        <li><a href="mailto:dino.ilievski@gmail.com?subject=Princeps%20guest%20suggestion">Suggest a guest</a></li>
+      </ul>
     </section>
 
     <section id="about">
-      <h2>About</h2>
+      <h2>About the host</h2>
       <div class="prose">
-        <p>I'm Dino Ilievski. I've spent my career where technology meets the people who live with it: as a Congressional fellow working on tax policy, as a corporate lawyer, and as the founder of a medical Q&amp;A software company. I've invested in startups. Princeps is the question I kept asking in all of those rooms.</p>
+        <p>I'm Dino Ilievski. I've spent my career where technology meets the people who live with it: as a Congressional fellow working on tax policy, as a corporate lawyer, and as the founder of a medical Q&amp;A software company. Princeps is the question I kept asking in all of those rooms.</p>
       </div>
     </section>
 
@@ -418,6 +691,27 @@
             <span class="article-title">No Grain Doles</span>
             <span class="article-desc">A manifesto for humanist expansion. Technology should never take away the struggle that makes us human.</span>
             <time datetime="2026-11-30">Nov 30, 2026</time>
+          </a>
+        </li>
+        <li>
+          <a href="writing/the-stories-that-really-matter.html">
+            <span class="article-title">The Stories That Really Matter</span>
+            <span class="article-desc">The struggle is not the toll you pay to reach a meaningful life. It is the meaning of life, and the story every founder should be telling.</span>
+            <time datetime="2026-11-04">Nov 4, 2026</time>
+          </a>
+        </li>
+        <li>
+          <a href="writing/the-unit-of-ai-adoption-is-the-group.html">
+            <span class="article-title">The Unit of AI Adoption Is the Group</span>
+            <span class="article-desc">People try consumer AI agents and drift back. AI will stick when one person in each community shapes it and the rest opt in.</span>
+            <time datetime="2026-10-26">Oct 26, 2026</time>
+          </a>
+        </li>
+        <li>
+          <a href="writing/the-math-of-teleoperation.html">
+            <span class="article-title">The Math of Teleoperation</span>
+            <span class="article-desc">Teleoperated robots already pay for themselves wherever sending a human is dangerous. The limit is hardware that survives, not autonomy.</span>
+            <time datetime="2026-10-21">Oct 21, 2026</time>
           </a>
         </li>
         <li>
@@ -468,5 +762,30 @@
       </ul>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-line">Princeps premieres January 8, 2027.</p>
+      <ul class="footer-links">
+        <li><a href="mailto:dino.ilievski@gmail.com">dino.ilievski@gmail.com</a></li>
+        <li><a href="https://x.com/realkdi" target="_blank" rel="noopener">X</a></li>
+        <li><a href="#top">Back to top</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var el = document.getElementById('countdown');
+      if (!el) return;
+      // Midnight Pacific on premiere day.
+      var premiere = new Date('2027-01-08T00:00:00-08:00');
+      var days = Math.ceil((premiere - new Date()) / 86400000);
+      if (days > 1) el.textContent = days + ' days to go';
+      else if (days === 1) el.textContent = 'Tomorrow';
+      else return;
+      el.hidden = false;
+    })();
+  </script>
 </body>
 </html>

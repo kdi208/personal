@@ -4,11 +4,10 @@
 
 Contact and guest inquiries: dino.ilievski@gmail.com
 X: https://x.com/realkdi
-LinkedIn: https://linkedin.com/in/realkdi
 
 ## Princeps
 
-Princeps is a show of long conversations with founders and tech people about what their work means for the people who will live with it. A new long episode every Tuesday, with shorts and essays through the week. The first episode, "No Grain Doles," airs December 1, 2026. Episodes on YouTube and podcast apps, shorts on YouTube and TikTok, essays on X.
+Princeps is a show of long conversations with founders and tech people about what their work means for the people who will live with it. A new long episode every week, with shorts and essays through the week. The show premieres January 8, 2027, with episode 1, "No Grain Doles." Episodes on YouTube and podcast apps, shorts on YouTube and TikTok, essays on X.
 
 Dino's manifesto, "No Grain Doles" (https://www.dinoilievski.com/writing/no-grain-doles.html, Nov 30, 2026): technology that drains human agency is the new bread and circuses. End degrading struggle (disease, hunger), never meaningful struggle (learning, building, choosing, mastering). Technology should bring more meaning into the world: more humans, longer lives, more habitat. Good AI pushes us into harder struggles; bad AI takes ours away.
 
@@ -23,6 +22,9 @@ Prospective guests: email dino.ilievski@gmail.com. The conversation runs 60 to 9
 ## Writing
 
 Full text is hosted on this site.
+- [The Math of Teleoperation](https://www.dinoilievski.com/writing/the-math-of-teleoperation.html) (Oct 21, 2026): Teleoperated robots already pay for themselves wherever sending a human is dangerous. The limit is hardware that survives, not autonomy.
+- [The Unit of AI Adoption Is the Group](https://www.dinoilievski.com/writing/the-unit-of-ai-adoption-is-the-group.html) (Oct 26, 2026): People try consumer AI agents and drift back. AI will stick when one person in each community shapes it and the rest opt in.
+- [The Stories That Really Matter](https://www.dinoilievski.com/writing/the-stories-that-really-matter.html) (Nov 4, 2026): The struggle is not the toll you pay to reach a meaningful life. It is the meaning of life, and the story every founder should be telling.
 
 - [No Grain Doles](https://www.dinoilievski.com/writing/no-grain-doles.html) (Nov 30, 2026): A manifesto for humanist expansion. Rome kept its crowds quiet with bread and circuses; technology that drains human agency is the new version. Only humans give meaning, so technology should bring more meaning into the world: more humans, longer lives, more habitat. End degrading struggle, never meaningful struggle. Good AI pushes us into harder struggles; bad AI takes ours away. The question for every builder: does this expand what humans can do, or does it do it for them?
 - [The Robotics Issue Nobody Is Talking About](https://www.dinoilievski.com/writing/the-robotics-issue-nobody-is-talking-about.html) (Oct 18, 2026): Almost nothing is deployed yet, so the humanoid supply chain can still be fixed before it locks in. The safety envelope of a humanoid lives in its firmware and actuators, not in final assembly — and trust has to be answered continuously after deployment: what is actually running on the machine, and would you notice if its behavior changed?

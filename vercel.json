@@ -7,6 +7,11 @@
       "source": "/writing/there-will-be-no-grain-dole.html",
       "destination": "/writing/no-grain-doles.html",
       "permanent": true
+    },
+    {
+      "source": "/writing/the-princeps-thesis.html",
+      "destination": "/writing/no-grain-doles.html",
+      "permanent": true
     }
   ]
 }
