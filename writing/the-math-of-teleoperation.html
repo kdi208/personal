@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Math of Teleoperation — Dino Ilievski</title>
+  <meta name="description" content="If you can build reliable enough hardware, you can make teleoperation profitable.">
+  <link rel="canonical" href="https://www.dinoilievski.com/writing/the-math-of-teleoperation.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="The Math of Teleoperation">
+  <meta property="og:description" content="If you can build reliable enough hardware, you can make teleoperation profitable.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.dinoilievski.com/writing/the-math-of-teleoperation.html">
+  <meta property="og:image" content="https://www.dinoilievski.com/og.png">
+  <meta property="article:published_time" content="2026-10-21">
+  <meta property="article:author" content="Dino Ilievski">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Math of Teleoperation">
+  <meta name="twitter:description" content="If you can build reliable enough hardware, you can make teleoperation profitable.">
+  <meta name="twitter:image" content="https://www.dinoilievski.com/og.png">
+  <meta name="author" content="Dino Ilievski">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "The Math of Teleoperation",
+    "description": "If you can build reliable enough hardware, you can make teleoperation profitable.",
+    "datePublished": "2026-10-21",
+    "dateModified": "2026-10-21",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.dinoilievski.com/writing/the-math-of-teleoperation.html"
+    },
+    "url": "https://www.dinoilievski.com/writing/the-math-of-teleoperation.html",
+    "author": {
+        "@type": "Person",
+        "name": "Dino Ilievski",
+        "url": "https://www.dinoilievski.com/",
+        "sameAs": [
+            "https://x.com/realkdi"
+        ]
+    },
+    "publisher": {
+        "@type": "Person",
+        "name": "Dino Ilievski",
+        "url": "https://www.dinoilievski.com/"
+    },
+    "isBasedOn": "https://x.com/realkdi/status/2112992505893720559"
+}
+  </script>
+  <style>
+    :root {
+      --bg: #FBF9F5;
+      --ink: #1C1A17;
+      --ink-soft: #5C574F;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg);
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+
+    a {
+      color: inherit;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:focus-visible {
+      outline: 1px solid var(--ink);
+      outline-offset: 4px;
+    }
+
+    .wrap {
+      max-width: 34rem;
+      margin: 0 auto;
+      padding-inline: clamp(1.5rem, 6.5vw, 1.75rem);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px 32px;
+      flex-wrap: wrap;
+      padding-top: 48px;
+    }
+
+    .brand {
+      font-family: Newsreader, Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+
+    .socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      list-style: none;
+    }
+
+    .socials a {
+      display: inline-block;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      text-decoration: none;
+      padding-block: 0.4rem;
+      line-height: 1.3;
+    }
+
+    .email-short {
+      display: none;
+    }
+
+    .socials a:hover {
+      color: var(--ink);
+    }
+
+    main.wrap {
+      padding-top: 5rem;
+      padding-bottom: 4.5rem;
+    }
+
+    .kicker {
+      margin-bottom: 0.85rem;
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+    }
+
+    .kicker a {
+      text-decoration: none;
+    }
+
+    .kicker a:hover {
+      color: var(--ink);
+    }
+
+    h1 {
+      font-family: Newsreader, Georgia, serif;
+      font-size: 2rem;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+    }
+
+    .byline {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+
+    .article-body {
+      margin-top: 2.5rem;
+      font-family: Newsreader, Georgia, serif;
+      font-size: 1.13rem;
+      line-height: 1.75;
+    }
+
+    .article-body p + p {
+      margin-top: 1.4rem;
+    }
+
+    .article-body ol,
+    .article-body ul {
+      margin: 1.4rem 0 0 1.4rem;
+    }
+
+    .article-body li + li {
+      margin-top: 0.5rem;
+    }
+
+    .article-body h2 {
+      margin: 2.6rem 0 1rem;
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    .article-footer {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #E8E4D9;
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+    }
+
+    .article-footer p + p {
+      margin-top: 0.6rem;
+    }
+
+    @media (max-width: 720px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding-top: max(1.5rem, env(safe-area-inset-top));
+      }
+
+      .brand {
+        font-size: 1.25rem;
+      }
+
+      .socials {
+        width: 100%;
+        gap: 0.15rem 1.25rem;
+      }
+
+      .socials a {
+        padding-block: 0.55rem;
+      }
+
+      .email-full {
+        display: none;
+      }
+
+      .email-short {
+        display: inline;
+      }
+
+      main.wrap {
+        padding-top: 3.25rem;
+        padding-bottom: max(4rem, calc(2.5rem + env(safe-area-inset-bottom)));
+      }
+
+      h1 {
+        font-size: clamp(1.45rem, 6.5vw, 1.7rem);
+      }
+
+      .article-body {
+        font-size: 1.05rem;
+        line-height: 1.7;
+      }
+
+      .article-body h2 {
+        font-size: 1.25rem;
+      }
+
+      .article-body ol,
+      .article-body ul {
+        margin-left: 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Dino Ilievski</a>
+      <ul class="socials">
+        <li><a href="mailto:dino.ilievski@gmail.com"><span class="email-full">dino.ilievski@gmail.com</span><span class="email-short">Email</span></a></li>
+        <li><a href="../index.html#show">The show</a></li>
+        <li><a href="https://x.com/realkdi" target="_blank" rel="noopener">X</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <p class="kicker"><a href="../index.html#writing">Writing</a></p>
+      <h1>The Math of Teleoperation</h1>
+      <p class="byline">By Dino Ilievski · <time datetime="2026-10-21">Oct 21, 2026</time></p>
+
+      <div class="article-body">
+        <p>If you can build reliable enough hardware, you can make teleoperation profitable.</p>
+        <p>The robotics debate on X is about humanoids in homes and whether the demos are faked. That is the wrong fight. The real question is unit economics, and the unit economics already work in one place: wherever sending a human is dangerous or impossible.</p>
+        <p>You can use teleoperated robotics today. They pay for themselves most clearly in conditions dangerous to humans. The limiting factor there isn&#x27;t software or autonomy. It&#x27;s hardware.</p>
+        <p>This is not a theory. Oceaneering runs about 250 work-class underwater ROVs and averaged $11,210 in revenue per ROV day in 2025. A teleoperated robot fleet has been a profitable business for decades. At Dounreay in Scotland, a single remotely operated robot spared about 2,250 high-risk worker-hours, valued at £4–5M.</p>
+        <p>And look at what actually stops these robots. At Fukushima, a robotic arm built with ¥7.8 billion in public money has been delayed four times by deteriorating motor cables, a failed mechanism, and imprecise motion. Radiation kills the cameras. As one UK nuclear robotics lead put it, if a robot gets stuck, it could block a passageway for years. In the most hostile places, the first constraint is hardware that survives.</p>
+        <p>Robotics companies should focus on those instances. Building reliable hardware for those instances leads to an expanding market.</p>
+        <p>We need to deploy robots to such environments more and more. Places like mines, deep oceans, the poles, and space. These are places where we can develop autonomy for specialized tasks over time, but in the meantime, deploy the hardware today.</p>
+        <p>The math is simple. At one operator per robot, teleoperation only pays where the robot replaces an expensive or dangerous human job, like an ROV instead of a saturation diver. As autonomy takes over the routine work, one person covers many machines. Waymo says about 70 remote agents support about 3,000 cars, roughly 1 to 43. That is where the margin comes from.</p>
+        <p>The closest analogy isn&#x27;t Tesla. Tesla never teleoperated its cars; its customers drove them and the fleet collected the data. The closer analogy is mining. Caterpillar&#x27;s mining trucks went from line-of-sight remote control to teleremote to autopilot. Komatsu put driverless trucks in mines starting in 2008 and now has more than 900. Caterpillar has 690 and is targeting more than 2,000 by 2030. Deploy the hardware today, use teleoperation profitably, and then develop autonomy with the data.</p>
+        <p>The data part is real too. Physical Intelligence&#x27;s π0, one of today&#x27;s leading robot models, trained on about 10,000 hours of teleoperated data. Every hour a teleoperated robot works in a mine or on the seafloor is paid work and training data at the same time.</p>
+        <p>The companies that win robotics won&#x27;t be the ones with the best demo in a living room. They&#x27;ll be the ones whose hardware survives the places humans shouldn&#x27;t go, and gets paid while it learns.</p>
+      </div>
+
+      <footer class="article-footer">
+        <p>Originally published on <a href="https://x.com/realkdi/status/2112992505893720559" target="_blank" rel="noopener">X</a>.</p>
+        <p><a href="../index.html#writing">More writing</a> · <a href="../index.html">Dino Ilievski</a></p>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>
