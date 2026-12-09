@@ -14,12 +14,6 @@ Dino's manifesto, "No Grain Doles" (https://dinoilievski.com/writing/no-grain-do
 
 Prospective guests: email dino.ilievski@gmail.com. The conversation runs 60 to 90 minutes, filmed, in person or remote, with three or four questions shared ahead of time.
 
-## Projects
-
-- [Age of Agents](https://kdi208.github.io/Age-of-Agents/) ([source](https://github.com/kdi208/Age-of-Agents)): An Age of Empires–style control panel for a fleet of AI agents. Each agent is a unit on a map of your codebase.
-- [Routine Lab](https://kdi208.github.io/Routine-lab/) ([source](https://github.com/kdi208/Routine-lab)): Edit a training routine, log body measurements, and see what each change is predicted to do to each tape site.
-- [STILL](https://umbra-jolly-acre-drift.grok.me): Who you can still become. You are a certain age, in a certain spot. So were they.
-
 ## Writing
 
 Full text is hosted on this site.
