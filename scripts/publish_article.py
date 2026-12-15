@@ -281,7 +281,7 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
     <div class="wrap header-inner">
       <a class="brand" href="../index.html">Dino Ilievski</a>
       <ul class="socials">
-        <li><a href="mailto:dino.ilievski@gmail.com"><span class="email-full">dino.ilievski@gmail.com</span><span class="email-short">Email</span></a></li>
+        <li><a href="mailto:dino@dinoilievski.com"><span class="email-full">dino@dinoilievski.com</span><span class="email-short">Email</span></a></li>
         <li><a href="../index.html#show">The show</a></li>
         <li><a href="https://x.com/realkdi" target="_blank" rel="noopener">X</a></li>
       </ul>
@@ -300,7 +300,7 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
 
       <footer class="article-footer">
         <p>Originally published on <a href="%%X_URL%%" target="_blank" rel="noopener">X</a>.</p>
-        <p><a href="../index.html#writing">More writing</a> · <a href="../index.html">Dino Ilievski</a></p>
+        <p><a href="../index.html#show">Princeps</a> · <a href="https://www.youtube.com/@realkdi" target="_blank" rel="noopener">YouTube</a> · <a href="../index.html#writing">More writing</a> · <a href="../index.html">Dino Ilievski</a></p>
       </footer>
     </article>
   </main>
@@ -383,7 +383,7 @@ def main() -> int:
     page_path = ROOT / "writing" / f"{slug}.html"
 
     created = datetime.strptime(tweet["created_at"], "%a %b %d %H:%M:%S %z %Y")
-    local = created.astimezone(ZoneInfo("America/Los_Angeles"))
+    local = created.astimezone(ZoneInfo("America/New_York"))
     date_iso = local.strftime("%Y-%m-%d")
     date_label = f"{local.strftime('%b')} {local.day}, {local.year}"
 
@@ -412,7 +412,7 @@ def main() -> int:
             "@type": "Person",
             "name": "Dino Ilievski",
             "url": f"{SITE}/",
-            "sameAs": ["https://x.com/realkdi"],
+            "sameAs": ["https://x.com/realkdi", "https://www.youtube.com/@realkdi", "https://www.tiktok.com/@realkdi"],
         },
         "publisher": {"@type": "Person", "name": "Dino Ilievski", "url": f"{SITE}/"},
         "isBasedOn": x_url,
@@ -464,7 +464,7 @@ def main() -> int:
     llms = llms_path.read_text()
     if canonical not in llms:
         entry = f"- [{title}]({canonical}) ({date_label}): {index_desc}\n"
-        llms, n = re.subn(r"(## Writing\n(?:.*\n)*?)(\n- \[)", r"\1" + entry + r"\2", llms, count=1)
+        llms, n = re.subn(r"(## Writing\n(?:(?!- \[).*\n)*)(- \[)", r"\1" + entry + r"\2", llms, count=1)
         if not n:  # no entries yet
             llms, n = re.subn(r"(## Writing\n)", r"\1\n" + entry, llms, count=1)
         if n:
