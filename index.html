@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Princeps · Dino Ilievski</title>
-  <meta name="description" content="Princeps is a show where Dino Ilievski asks founders and the people building technology one question: how is this meaningful to humans? Premieres January 16, 2027.">
+  <meta name="description" content="Princeps is a show where Dino Ilievski asks founders and the people building technology one question: how is this meaningful to humans? Shorts now; Episode 1 out January 19, 2027.">
   <meta name="author" content="Dino Ilievski">
   <link rel="canonical" href="https://dinoilievski.com/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:title" content="Princeps · Dino Ilievski">
-  <meta property="og:description" content="Princeps is a show where Dino Ilievski asks founders and the people building technology one question: how is this meaningful to humans? Premieres January 16, 2027.">
+  <meta property="og:description" content="Princeps is a show where Dino Ilievski asks founders and the people building technology one question: how is this meaningful to humans? Shorts now; Episode 1 out January 19, 2027.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://dinoilievski.com/">
   <meta property="og:image" content="https://dinoilievski.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Princeps · Dino Ilievski">
-  <meta name="twitter:description" content="Princeps is a show where Dino Ilievski asks founders and the people building technology one question: how is this meaningful to humans? Premieres January 16, 2027.">
+  <meta name="twitter:description" content="Princeps is a show where Dino Ilievski asks founders and the people building technology one question: how is this meaningful to humans? Shorts now; Episode 1 out January 19, 2027.">
   <meta name="twitter:image" content="https://dinoilievski.com/og.png">
   <script type="application/ld+json">
   {
@@ -26,11 +26,13 @@
         "@id": "https://dinoilievski.com/#dino",
         "name": "Dino Ilievski",
         "url": "https://dinoilievski.com/",
-        "email": "mailto:dino.ilievski@gmail.com",
+        "email": "mailto:dino@dinoilievski.com",
+        "image": "https://dinoilievski.com/avatar.jpg",
         "jobTitle": "Host of Princeps",
         "sameAs": [
           "https://x.com/realkdi",
-          "https://www.youtube.com/@realkdi"
+          "https://www.youtube.com/@realkdi",
+          "https://www.tiktok.com/@realkdi"
         ]
       },
       {
@@ -288,6 +290,23 @@
 
     .prose p + p {
       margin-top: 0.8rem;
+    }
+
+    /* About the host */
+
+    .host-bio {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.4rem;
+    }
+
+    .host-avatar {
+      width: 84px;
+      height: 84px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--rule);
     }
 
     /* Episodes */
@@ -579,6 +598,16 @@
       .site-footer {
         margin-top: 4.5rem;
       }
+
+      .host-bio {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .host-avatar {
+        width: 72px;
+        height: 72px;
+      }
     }
   </style>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -602,17 +631,20 @@
     <div class="hero" id="show">
       <p class="kicker"><span class="mark">Princeps</span> · a show by Dino Ilievski</p>
       <h1>How is this meaningful to humans?</h1>
-      <p class="lead">I ask founders and the people building technology one question. Princeps is the show where they answer it.</p>
+      <p class="lead">Is there room for human agency in the new world? Princeps is where founders and builders defend their work in human terms, to a host who wants them to win.</p>
 
+      <!-- Launch-eve/day swap (p06 Jan 15 / t07 Jan 19): replace this premiere card, meta description,
+           and footer line with Latest Episode (E01) once Episode 1 is live on Jan 19. -->
       <div class="premiere">
         <p class="premiere-label">Premieres</p>
         <p class="premiere-date">Saturday, January 16, 2027</p>
-        <p class="premiere-what">Episode 1: <em>No Grain Doles</em>, out Tuesday, January 19</p>
+        <p class="premiere-what">Manifesto on X Saturday, January 16 · Episode 1, <em>No Grain Doles</em>, out Tuesday, January 19</p>
         <p class="countdown" id="countdown" hidden></p>
       </div>
 
       <ul class="ctas">
-        <li><a href="https://x.com/realkdi" target="_blank" rel="noopener">Follow on X for the premiere</a></li>
+        <li><a href="https://www.youtube.com/@realkdi" target="_blank" rel="noopener">Subscribe on YouTube</a></li>
+        <li><a href="https://x.com/realkdi" target="_blank" rel="noopener">Follow on X</a></li>
         <li><a href="#guests">Come on the show</a></li>
       </ul>
     </div>
@@ -621,37 +653,38 @@
       <h2>Episodes</h2>
       <p class="section-title">Not the roadmap, not the round.</p>
       <div class="prose">
-        <p>Long conversations with the people building what comes next, about what it means for the people who will live with it. Every founder has a pitch for investors. Few have an answer for their grandmother. That answer is what I'm after.</p>
+        <p>Long, in-person conversations with founders and builders, plus solo episodes on what technology is doing to human work, struggle and meaning. Every founder has a pitch for investors. Few have had to defend what struggle their product erases — and whether it was worth keeping.</p>
       </div>
 
       <ul class="episodes">
         <!-- Newest first. To add an episode, copy an <li class="episode"> block, bump the number,
-             and wrap the title in a link to the episode once it is live. -->
+             and wrap the title in a link to the episode once it is live.
+             Once the first sprint monologue posts (e.g. no utopia coming), add a featured clip link here or under #show. -->
         <li class="episode">
           <span class="episode-num">01</span>
           <div>
-            <p class="episode-title">No Grain Doles</p>
-            <p class="episode-desc">Rome kept a million people quiet with bread and circuses. The first episode asks whether we are building the new version in our own labs.</p>
-            <p class="episode-meta"><span class="tag">Coming</span>January 19, 2027</p>
+            <p class="episode-title">No Grain Doles: Why Technology Must Never Erase Struggle</p>
+            <p class="episode-desc">In 2009, an autopilot switched itself off over the Atlantic and the pilots had forgotten how to fly. Episode 1 asks what happens when our machines get so good that humans stop practicing the hard part.</p>
+            <p class="episode-meta"><span class="tag">Coming</span>Tuesday, January 19, 2027 · Solo episode</p>
           </div>
         </li>
       </ul>
 
       <ul class="format">
-        <li><strong>Long episodes</strong>Full conversations, 60 to 90 minutes, every week.</li>
-        <li><strong>Shorts</strong>The moments that matter, through the week.</li>
-        <li><strong>Essays</strong>The ideas behind each episode, written down.</li>
+        <li><strong>Long episodes</strong>Every Tuesday. In-person conversations with founders (60 to 90 min) plus solo episodes.</li>
+        <li><strong>Shorts</strong>60-second monologues and episode clips, posting now.</li>
+        <li><strong>Essays</strong>The arguments behind the show, written down on X and here.</li>
       </ul>
     </section>
 
     <section id="watch">
       <h2>Watch and listen</h2>
       <ul class="channels">
-        <!-- Replace each channel name with a link once its URL is live. -->
-        <li><a class="channel-name" href="https://www.youtube.com/@realkdi" target="_blank" rel="noopener">YouTube</a> <span class="channel-what">Full episodes and shorts · from January 16</span></li>
-        <li><span class="channel-name">Podcast apps</span> <span class="channel-what">Audio episodes · from January 16</span></li>
-        <li><span class="channel-name">TikTok</span> <span class="channel-what">Shorts · from January 16</span></li>
-        <li><a class="channel-name" href="https://x.com/realkdi" target="_blank" rel="noopener">X</a> <span class="channel-what">Essays and articles · now</span></li>
+        <!-- Swap in Spotify & Apple Podcasts URLs on launch eve/day (p06 Jan 15 / d-apple-podcasts-0119 Jan 19). -->
+        <li><a class="channel-name" href="https://www.youtube.com/@realkdi" target="_blank" rel="noopener">YouTube</a> <span class="channel-what">Shorts now · Episode 1 Tuesday, January 19</span></li>
+        <li><a class="channel-name" href="https://www.tiktok.com/@realkdi" target="_blank" rel="noopener">TikTok</a> <span class="channel-what">Shorts · now</span></li>
+        <li><a class="channel-name" href="https://x.com/realkdi" target="_blank" rel="noopener">X</a> <span class="channel-what">Essays and posts · now</span></li>
+        <li><span class="channel-name">Podcast apps</span> <span class="channel-what">Spotify &amp; Apple Podcasts · from Tuesday, January 19</span></li>
       </ul>
     </section>
 
@@ -670,19 +703,23 @@
       <h2>Come on the show</h2>
       <p class="section-title">The most thoughtful founder, not the most famous one.</p>
       <div class="prose">
-        <p>If you build technology and you've thought hard about what it means for people, I want to talk to you. You don't need to be famous.</p>
-        <p>The conversation runs 60 to 90 minutes, filmed, in person or remote. You get three or four questions ahead of time and nothing else to prepare.</p>
+        <p>If you build technology and you've thought hard about what it means for humans, I want to hear the story of why you build it. You don't need to be famous.</p>
+        <p>The conversation runs 60 to 90 minutes, filmed in person — I come to you. You get three or four questions ahead of time, nothing else to prepare, and you see the clips before they go out.</p>
       </div>
       <ul class="ctas">
-        <li><a href="mailto:dino.ilievski@gmail.com?subject=Princeps%20guest">Write to me</a></li>
-        <li><a href="mailto:dino.ilievski@gmail.com?subject=Princeps%20guest%20suggestion">Suggest a guest</a></li>
+        <li><a href="mailto:dino@dinoilievski.com?subject=Princeps%20guest">Write to me</a></li>
+        <li><a href="mailto:dino@dinoilievski.com?subject=Princeps%20guest%20suggestion">Suggest a guest</a></li>
       </ul>
     </section>
 
     <section id="about">
       <h2>About the host</h2>
-      <div class="prose">
-        <p>I'm Dino Ilievski. I've spent my career where technology meets the people who live with it: as a Congressional fellow working on tax policy, as a corporate lawyer, and as the founder of a medical Q&amp;A software company. Princeps is the question I kept asking in all of those rooms.</p>
+      <div class="host-bio">
+        <img class="host-avatar" src="avatar.jpg" alt="Dino Ilievski" width="84" height="84" loading="lazy">
+        <div class="prose">
+          <p>I'm Dino Ilievski. Before Princeps, I worked where technology meets the people who live with it: as a Congressional fellow on tax policy, a corporate lawyer, and the founder of a medical Q&amp;A software company.</p>
+          <p>I'm pro-progress and want builders to win — and I'll ask them to defend what they're making in human terms.</p>
+        </div>
       </div>
     </section>
 
@@ -744,10 +781,12 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p class="footer-line">Princeps premieres January 16, 2027.</p>
+      <p class="footer-line">Princeps launches January 16, 2027 · Episode 1 January 19.</p>
       <ul class="footer-links">
-        <li><a href="mailto:dino.ilievski@gmail.com">dino.ilievski@gmail.com</a></li>
+        <li><a href="mailto:dino@dinoilievski.com">dino@dinoilievski.com</a></li>
+        <li><a href="https://www.youtube.com/@realkdi" target="_blank" rel="noopener">YouTube</a></li>
         <li><a href="https://x.com/realkdi" target="_blank" rel="noopener">X</a></li>
+        <li><a href="https://www.tiktok.com/@realkdi" target="_blank" rel="noopener">TikTok</a></li>
         <li><a href="#top">Back to top</a></li>
       </ul>
     </div>
@@ -757,8 +796,8 @@
     (function () {
       var el = document.getElementById('countdown');
       if (!el) return;
-      // Midnight Pacific on premiere day.
-      var premiere = new Date('2027-01-16T00:00:00-08:00');
+      // 9 AM Eastern on launch day (West Palm Beach).
+      var premiere = new Date('2027-01-16T09:00:00-05:00');
       var days = Math.ceil((premiere - new Date()) / 86400000);
       if (days > 1) el.textContent = days + ' days to go';
       else if (days === 1) el.textContent = 'Tomorrow';
