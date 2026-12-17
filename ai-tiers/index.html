@@ -514,7 +514,23 @@
       text-decoration: underline;
     }
 
-    /* Share Modal */
+    /* Share Lightbox */
+    @keyframes lightboxFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes stageIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -522,110 +538,160 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1.25rem;
-      background: rgba(28, 26, 23, 0.55);
+      padding: 1.5rem;
+      background: rgba(14, 13, 11, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      animation: lightboxFade 180ms ease;
     }
 
     .modal-backdrop[hidden] {
       display: none;
     }
 
-    .modal-card {
-      width: 100%;
-      max-width: 640px;
-      max-height: 92vh;
-      overflow-y: auto;
-      background: var(--bg);
-      border: 1px solid var(--ink);
-      border-radius: 4px;
-      padding: 1.25rem 1.35rem 1.35rem;
-      box-shadow: 0 18px 48px rgba(28, 26, 23, 0.24);
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 0.9rem;
-    }
-
-    .modal-title {
-      font-family: var(--serif);
-      font-size: 1.35rem;
-      font-weight: 500;
-      letter-spacing: -0.015em;
-    }
-
-    .modal-close {
+    .share-close {
+      position: fixed;
+      top: 1.15rem;
+      right: 1.25rem;
+      z-index: 102;
       appearance: none;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--ink-soft);
-      font-size: 1.35rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: rgba(251, 249, 245, 0.08);
+      border: 1px solid rgba(251, 249, 245, 0.14);
+      color: rgba(251, 249, 245, 0.82);
+      font-size: 1.25rem;
       line-height: 1;
-      width: 32px;
-      height: 32px;
-      border-radius: 3px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
-    .modal-close:hover {
-      color: var(--ink);
-      background: var(--bg-deep);
-      border-color: var(--tile-border);
+    .share-close:hover {
+      background: rgba(251, 249, 245, 0.16);
+      border-color: rgba(251, 249, 245, 0.28);
+      color: #FBF9F5;
     }
 
-    .modal-preview-wrap {
-      border: 1px solid var(--rule);
-      border-radius: 3px;
-      background: var(--bg-deep);
-      overflow: hidden;
-      margin-bottom: 1rem;
-    }
-
-    .modal-preview {
-      display: block;
+    .share-stage {
       width: 100%;
-      height: auto;
-    }
-
-    .modal-actions {
+      max-width: 760px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
+      flex-direction: column;
       align-items: center;
+      gap: 1.15rem;
+      animation: stageIn 220ms cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .modal-actions .btn {
+    .share-preview {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      max-height: 68vh;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid rgba(251, 249, 245, 0.12);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+    }
+
+    .share-dock {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 5px;
+      background: rgba(28, 26, 23, 0.9);
+      border: 1px solid rgba(251, 249, 245, 0.14);
+      border-radius: 999px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
+    }
+
+    .share-dock [hidden] {
+      display: none !important;
+    }
+
+    .dock-pill {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: rgba(251, 249, 245, 0.88);
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      font-weight: 500;
+      line-height: 1.2;
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      cursor: pointer;
       text-decoration: none;
+      white-space: nowrap;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 0.42rem;
+      transition: background-color 0.14s ease, color 0.14s ease;
     }
 
-    .modal-actions .btn[hidden] {
-      display: none;
+    .dock-pill svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
     }
 
-    .modal-status {
-      margin-top: 0.65rem;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--accent);
-      min-height: 1.3em;
+    .dock-pill:hover {
+      background: rgba(251, 249, 245, 0.11);
+      color: #FBF9F5;
+    }
+
+    .dock-pill-primary {
+      background: #FBF9F5;
+      color: #1C1A17;
+      font-weight: 600;
+    }
+
+    .dock-pill-primary:hover {
+      background: #FFFFFF;
+      color: #1C1A17;
+    }
+
+    .share-whisper {
+      font-size: 0.8rem;
+      color: rgba(251, 249, 245, 0.65);
+      letter-spacing: 0.01em;
+      min-height: 1.25em;
+      text-align: center;
     }
 
     @media (max-width: 640px) {
-      .modal-card {
-        padding: 1rem;
+      .modal-backdrop {
+        padding: 0.75rem;
       }
 
-      .modal-actions .btn {
-        flex: 1 1 auto;
+      .share-close {
+        top: 0.75rem;
+        right: 0.75rem;
+      }
+
+      .share-stage {
+        padding: 0.25rem;
+        gap: 0.9rem;
+      }
+
+      .share-preview {
+        max-height: 58vh;
+        border-radius: 8px;
+      }
+
+      .share-dock {
+        border-radius: 18px;
+        padding: 5px;
+      }
+
+      .dock-pill {
+        padding: 0.55rem 0.85rem;
       }
 
       .tier-row {
@@ -673,22 +739,32 @@
     }
   </style>
   <div class="modal-backdrop" id="share-modal" hidden>
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
-      <div class="modal-head">
-        <h2 class="modal-title" id="share-modal-title">Share your board</h2>
-        <button type="button" class="modal-close" id="share-close-btn" aria-label="Close share dialog">&times;</button>
+    <button type="button" class="share-close" id="share-close-btn" aria-label="Close share view">&times;</button>
+    <div class="share-stage" id="share-stage" role="dialog" aria-modal="true" aria-label="Share your board">
+      <img class="share-preview" id="share-preview" alt="Your AI Agency Tier List">
+      <div class="share-dock">
+        <button type="button" class="dock-pill dock-pill-primary" id="modal-copy-img-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Copy image</span>
+        </button>
+        <a class="dock-pill" id="modal-x-link" href="https://x.com/intent/tweet" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16"/><path d="M20 4L4 20"/></svg>
+          <span>Post</span>
+        </a>
+        <button type="button" class="dock-pill" id="modal-download-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><polyline points="7 11 12 16 17 11"/><path d="M4 20h16"/></svg>
+          <span>Save</span>
+        </button>
+        <button type="button" class="dock-pill" id="modal-copy-link-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span>Link</span>
+        </button>
+        <button type="button" class="dock-pill" id="modal-native-share-btn" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><polyline points="7 8 12 3 17 8"/><path d="M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
+          <span>Share</span>
+        </button>
       </div>
-      <div class="modal-preview-wrap">
-        <img class="modal-preview" id="share-preview" alt="Your AI Agency Tier List">
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="btn btn-primary" id="modal-copy-img-btn">Copy image</button>
-        <a class="btn" id="modal-x-link" href="https://x.com/intent/tweet" target="_blank" rel="noopener">Post on X</a>
-        <button type="button" class="btn" id="modal-download-btn">Download</button>
-        <button type="button" class="btn" id="modal-copy-link-btn">Copy link</button>
-        <button type="button" class="btn" id="modal-native-share-btn" hidden>Share…</button>
-      </div>
-      <p class="modal-status" id="modal-status" role="status" aria-live="polite"></p>
+      <p class="share-whisper" id="modal-status" role="status" aria-live="polite">esc to close</p>
     </div>
   </div>
 
@@ -763,22 +839,32 @@
   </footer>
 
   <div class="modal-backdrop" id="share-modal" hidden>
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
-      <div class="modal-head">
-        <h2 class="modal-title" id="share-modal-title">Share your board</h2>
-        <button type="button" class="modal-close" id="share-close-btn" aria-label="Close share dialog">&times;</button>
+    <button type="button" class="share-close" id="share-close-btn" aria-label="Close share view">&times;</button>
+    <div class="share-stage" id="share-stage" role="dialog" aria-modal="true" aria-label="Share your board">
+      <img class="share-preview" id="share-preview" alt="Your AI Agency Tier List">
+      <div class="share-dock">
+        <button type="button" class="dock-pill dock-pill-primary" id="modal-copy-img-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Copy image</span>
+        </button>
+        <a class="dock-pill" id="modal-x-link" href="https://x.com/intent/tweet" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16"/><path d="M20 4L4 20"/></svg>
+          <span>Post</span>
+        </a>
+        <button type="button" class="dock-pill" id="modal-download-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><polyline points="7 11 12 16 17 11"/><path d="M4 20h16"/></svg>
+          <span>Save</span>
+        </button>
+        <button type="button" class="dock-pill" id="modal-copy-link-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span>Link</span>
+        </button>
+        <button type="button" class="dock-pill" id="modal-native-share-btn" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><polyline points="7 8 12 3 17 8"/><path d="M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
+          <span>Share</span>
+        </button>
       </div>
-      <div class="modal-preview-wrap">
-        <img class="modal-preview" id="share-preview" alt="Your AI Agency Tier List">
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="btn btn-primary" id="modal-copy-img-btn">Copy image</button>
-        <a class="btn" id="modal-x-link" href="https://x.com/intent/tweet" target="_blank" rel="noopener">Post on X</a>
-        <button type="button" class="btn" id="modal-download-btn">Download</button>
-        <button type="button" class="btn" id="modal-copy-link-btn">Copy link</button>
-        <button type="button" class="btn" id="modal-native-share-btn" hidden>Share…</button>
-      </div>
-      <p class="modal-status" id="modal-status" role="status" aria-live="polite"></p>
+      <p class="share-whisper" id="modal-status" role="status" aria-live="polite">esc to close</p>
     </div>
   </div>
 
@@ -892,6 +978,7 @@
       var shareBtn = document.getElementById('share-btn');
       var resetBtn = document.getElementById('reset-btn');
       var shareModalEl = document.getElementById('share-modal');
+      var shareStageEl = document.getElementById('share-stage');
       var shareCloseBtn = document.getElementById('share-close-btn');
       var sharePreviewEl = document.getElementById('share-preview');
       var modalCopyImgBtn = document.getElementById('modal-copy-img-btn');
@@ -1433,6 +1520,17 @@
         });
       }
 
+      function drawRoundedRect(ctx, x, y, w, h, r) {
+        var radius = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.arcTo(x + w, y, x + w, y + h, radius);
+        ctx.arcTo(x + w, y + h, x, y + h, radius);
+        ctx.arcTo(x, y + h, x, y, radius);
+        ctx.arcTo(x, y, x + w, y, radius);
+        ctx.closePath();
+      }
+
       async function renderBoardExport() {
         if (document.fonts && document.fonts.ready) {
           await document.fonts.ready;
@@ -1457,17 +1555,18 @@
 
         var W = 1200;
         var SCALE = 2;
-        var PAD_X = 48;
-        var HEADER_H = 148;
-        var FOOTER_H = 68;
-        var RAIL_W = 204;
+        var PAD_X = 52;
+        var HEADER_H = 140;
+        var FOOTER_H = 66;
+        var RAIL_W = 192;
+        var ROW_GAP = 8;
         var BAY_W = W - PAD_X * 2 - RAIL_W;
         var BAY_PAD = 12;
         var COLS = 7;
         var GAP = 10;
         var TILE_W = Math.floor((BAY_W - BAY_PAD * 2 - GAP * (COLS - 1)) / COLS);
         var TILE_H = 84;
-        var EMPTY_ROW_H = 96;
+        var EMPTY_ROW_H = 74;
 
         var rowHeights = TIERS.map(function (tier) {
           var count = state.zones[tier.id].length;
@@ -1476,8 +1575,8 @@
           return BAY_PAD * 2 + rows * TILE_H + (rows - 1) * GAP;
         });
 
-        var boardH = rowHeights.reduce(function (sum, h) { return sum + h; }, 0);
-        var H = HEADER_H + boardH + FOOTER_H + 24;
+        var boardH = rowHeights.reduce(function (sum, h) { return sum + h; }, 0) + ROW_GAP * (TIERS.length - 1);
+        var H = HEADER_H + boardH + FOOTER_H + 22;
 
         var canvas = document.createElement('canvas');
         canvas.width = W * SCALE;
@@ -1485,37 +1584,39 @@
         var ctx = canvas.getContext('2d');
         ctx.scale(SCALE, SCALE);
 
-        // Background + 6px top bar
+        // Warm parchment background
         ctx.fillStyle = '#FBF9F5';
         ctx.fillRect(0, 0, W, H);
-        ctx.fillStyle = '#1C1A17';
-        ctx.fillRect(0, 0, W, 6);
 
-        // Header
+        // Airy editorial masthead
         ctx.textBaseline = 'top';
         ctx.fillStyle = '#9A3B1E';
-        ctx.font = '600 13px Inter, system-ui, sans-serif';
-        ctx.fillText('PRINCEPS', PAD_X, 34);
+        ctx.font = '600 12.5px Inter, system-ui, sans-serif';
+        ctx.fillText('PRINCEPS', PAD_X, 30);
 
         ctx.fillStyle = '#1C1A17';
-        ctx.font = '600 36px Newsreader, Georgia, serif';
-        ctx.fillText('The AI Agency Tier List', PAD_X, 56);
+        ctx.font = '600 34px Newsreader, Georgia, serif';
+        ctx.fillText('The AI Agency Tier List', PAD_X, 50);
 
         ctx.fillStyle = '#5C574F';
-        ctx.font = '400 17px Inter, system-ui, sans-serif';
-        ctx.fillText('Does it expand what humans can do, or does it do it for them?', PAD_X, 102);
+        ctx.font = '400 16px Inter, system-ui, sans-serif';
+        ctx.fillText('Does it expand what humans can do, or does it do it for them?', PAD_X, 94);
 
-        // Board outer border
+        // Subtle masthead hairline
         var boardX = PAD_X;
         var boardY = HEADER_H;
         var boardW = W - PAD_X * 2;
-        ctx.strokeStyle = '#E2DBCF';
-        ctx.lineWidth = 1;
-        ctx.strokeRect(boardX + 0.5, boardY + 0.5, boardW - 1, boardH - 1);
+        ctx.fillStyle = '#E2DBCF';
+        ctx.fillRect(PAD_X, 124, boardW, 1);
 
         var curY = boardY;
         TIERS.forEach(function (tier, idx) {
           var rh = rowHeights[idx];
+
+          // Clip each tier row as an 8px rounded floating band
+          ctx.save();
+          drawRoundedRect(ctx, boardX, curY, boardW, rh, 8);
+          ctx.clip();
 
           // Left rail
           ctx.fillStyle = tier.color;
@@ -1524,27 +1625,28 @@
           // Right bay
           ctx.fillStyle = '#F3EEE5';
           ctx.fillRect(boardX + RAIL_W, curY, BAY_W, rh);
+          ctx.restore();
 
-          // Row divider
-          if (idx < TIERS.length - 1) {
-            ctx.fillStyle = '#E2DBCF';
-            ctx.fillRect(boardX, curY + rh - 1, boardW, 1);
-          }
+          // Hairline border around the floating tier band
+          ctx.strokeStyle = 'rgba(28, 26, 23, 0.08)';
+          ctx.lineWidth = 1;
+          drawRoundedRect(ctx, boardX + 0.5, curY + 0.5, boardW - 1, rh - 1, 8);
+          ctx.stroke();
 
           // Rail text
           ctx.fillStyle = '#FBF9F5';
-          var labelFont = '500 13.5px Inter, system-ui, sans-serif';
+          var labelFont = '500 13px Inter, system-ui, sans-serif';
           ctx.font = labelFont;
           var labelLines = wrapCanvasText(ctx, tier.label, RAIL_W - 32);
-          var textBlockH = 34 + labelLines.length * 17;
-          var textStartY = curY + Math.max(14, (rh - textBlockH) / 2);
+          var textBlockH = 30 + labelLines.length * 16;
+          var textStartY = curY + Math.max(12, (rh - textBlockH) / 2);
 
-          ctx.font = '600 30px Newsreader, Georgia, serif';
+          ctx.font = '600 28px Newsreader, Georgia, serif';
           ctx.fillText(tier.id, boardX + 18, textStartY);
 
           ctx.font = labelFont;
           labelLines.forEach(function (line, lIdx) {
-            ctx.fillText(line, boardX + 18, textStartY + 34 + lIdx * 17);
+            ctx.fillText(line, boardX + 18, textStartY + 31 + lIdx * 16);
           });
 
           // Tiles
@@ -1557,11 +1659,20 @@
             var tx = boardX + RAIL_W + BAY_PAD + col * (TILE_W + GAP);
             var ty = curY + BAY_PAD + rowNum * (TILE_H + GAP);
 
-            ctx.fillStyle = '#FBF9F5';
-            ctx.fillRect(tx, ty, TILE_W, TILE_H);
-            ctx.strokeStyle = '#D8D0C3';
+            // Soft shadow + white rounded tile card
+            ctx.save();
+            ctx.shadowColor = 'rgba(28, 26, 23, 0.06)';
+            ctx.shadowBlur = 4;
+            ctx.shadowOffsetY = 1;
+            ctx.fillStyle = '#FFFFFF';
+            drawRoundedRect(ctx, tx, ty, TILE_W, TILE_H, 6);
+            ctx.fill();
+            ctx.restore();
+
+            ctx.strokeStyle = '#E2DBCF';
             ctx.lineWidth = 1;
-            ctx.strokeRect(tx + 0.5, ty + 0.5, TILE_W - 1, TILE_H - 1);
+            drawRoundedRect(ctx, tx + 0.5, ty + 0.5, TILE_W - 1, TILE_H - 1, 6);
+            ctx.stroke();
 
             var img = iconImages[tile.icon];
             if (img) {
@@ -1580,7 +1691,7 @@
             ctx.textAlign = 'left';
           });
 
-          curY += rh;
+          curY += rh + ROW_GAP;
         });
 
         // Footer rule & watermark
@@ -1589,12 +1700,12 @@
         ctx.fillRect(PAD_X, footerY, boardW, 1);
 
         ctx.fillStyle = '#5C574F';
-        ctx.font = '400 14px Inter, system-ui, sans-serif';
+        ctx.font = '400 13.5px Inter, system-ui, sans-serif';
         ctx.fillText('does this expand what humans can do, or does it do it for them?', PAD_X, footerY + 18);
 
         ctx.textAlign = 'right';
         ctx.fillStyle = '#1C1A17';
-        ctx.font = '600 14px Inter, system-ui, sans-serif';
+        ctx.font = '600 13.5px Inter, system-ui, sans-serif';
         ctx.fillText('princeps · dinoilievski.com/ai-tiers', W - PAD_X, footerY + 18);
         ctx.textAlign = 'left';
 
@@ -1684,7 +1795,7 @@
 
       function closeShareModal() {
         shareModalEl.hidden = true;
-        modalStatusEl.textContent = '';
+        modalStatusEl.textContent = 'esc to close';
         if (currentPreviewUrl) {
           URL.revokeObjectURL(currentPreviewUrl);
           currentPreviewUrl = null;
@@ -1730,7 +1841,7 @@
           }
 
           modalXLink.href = buildXIntentUrl(newHash);
-          modalStatusEl.textContent = '';
+          modalStatusEl.textContent = 'esc to close';
 
           // Native share button only when OS supports file sharing
           var canNativeFileShare = false;
@@ -1757,17 +1868,17 @@
 
       shareCloseBtn.addEventListener('click', closeShareModal);
       shareModalEl.addEventListener('click', function (e) {
-        if (e.target === shareModalEl) closeShareModal();
+        if (e.target === shareModalEl || e.target === shareStageEl) closeShareModal();
       });
 
       modalCopyImgBtn.addEventListener('click', async function () {
         if (!currentExport) return;
         var ok = await copyImageToClipboard(currentExport);
         if (ok) {
-          modalStatusEl.textContent = 'Image copied — paste anywhere.';
+          modalStatusEl.textContent = 'copied — paste into x, slack, or messages';
         } else {
           triggerBoardDownload(currentExport);
-          modalStatusEl.textContent = 'Image downloaded.';
+          modalStatusEl.textContent = 'saved ai-agency-tier-list.png';
         }
       });
 
@@ -1775,15 +1886,15 @@
         if (!currentExport) return;
         copyImageToClipboard(currentExport).then(function (ok) {
           modalStatusEl.textContent = ok
-            ? 'Opened X — paste the image into your post.'
-            : 'Opened X with your board link.';
+            ? 'opened x — paste the image into your post'
+            : 'opened x with your board link';
         });
       });
 
       modalDownloadBtn.addEventListener('click', function () {
         if (!currentExport) return;
         triggerBoardDownload(currentExport);
-        modalStatusEl.textContent = 'Image downloaded.';
+        modalStatusEl.textContent = 'saved ai-agency-tier-list.png';
       });
 
       modalCopyLinkBtn.addEventListener('click', function () {
@@ -1796,12 +1907,12 @@
         var url = window.location.href;
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(url).then(function () {
-            modalStatusEl.textContent = 'Link copied.';
+            modalStatusEl.textContent = 'link copied';
           }, function () {
-            modalStatusEl.textContent = fallbackCopy(url) ? 'Link copied.' : 'Link updated in address bar.';
+            modalStatusEl.textContent = fallbackCopy(url) ? 'link copied' : 'link updated in address bar';
           });
         } else {
-          modalStatusEl.textContent = fallbackCopy(url) ? 'Link copied.' : 'Link updated in address bar.';
+          modalStatusEl.textContent = fallbackCopy(url) ? 'link copied' : 'link updated in address bar';
         }
       });
 
