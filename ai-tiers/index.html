@@ -514,7 +514,120 @@
       text-decoration: underline;
     }
 
+    /* Share Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background: rgba(28, 26, 23, 0.55);
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 640px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg);
+      border: 1px solid var(--ink);
+      border-radius: 4px;
+      padding: 1.25rem 1.35rem 1.35rem;
+      box-shadow: 0 18px 48px rgba(28, 26, 23, 0.24);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .modal-title {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+    }
+
+    .modal-close {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 1.35rem;
+      line-height: 1;
+      width: 32px;
+      height: 32px;
+      border-radius: 3px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      color: var(--ink);
+      background: var(--bg-deep);
+      border-color: var(--tile-border);
+    }
+
+    .modal-preview-wrap {
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      background: var(--bg-deep);
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    .modal-preview {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .modal-actions .btn {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-actions .btn[hidden] {
+      display: none;
+    }
+
+    .modal-status {
+      margin-top: 0.65rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--accent);
+      min-height: 1.3em;
+    }
+
     @media (max-width: 640px) {
+      .modal-card {
+        padding: 1rem;
+      }
+
+      .modal-actions .btn {
+        flex: 1 1 auto;
+      }
+
       .tier-row {
         grid-template-columns: 102px 1fr;
         min-height: 84px;
@@ -559,6 +672,26 @@
       }
     }
   </style>
+  <div class="modal-backdrop" id="share-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+      <div class="modal-head">
+        <h2 class="modal-title" id="share-modal-title">Share your board</h2>
+        <button type="button" class="modal-close" id="share-close-btn" aria-label="Close share dialog">&times;</button>
+      </div>
+      <div class="modal-preview-wrap">
+        <img class="modal-preview" id="share-preview" alt="Your AI Agency Tier List">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" id="modal-copy-img-btn">Copy image</button>
+        <a class="btn" id="modal-x-link" href="https://x.com/intent/tweet" target="_blank" rel="noopener">Post on X</a>
+        <button type="button" class="btn" id="modal-download-btn">Download</button>
+        <button type="button" class="btn" id="modal-copy-link-btn">Copy link</button>
+        <button type="button" class="btn" id="modal-native-share-btn" hidden>Share…</button>
+      </div>
+      <p class="modal-status" id="modal-status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -587,8 +720,7 @@
         <span class="status-msg" id="status-msg" role="status" aria-live="polite"></span>
       </div>
       <div class="toolbar-actions">
-        <button type="button" class="btn btn-primary" id="save-png-btn">Save PNG for X</button>
-        <button type="button" class="btn" id="copy-link-btn">Copy board link</button>
+        <button type="button" class="btn btn-primary" id="share-btn">Share</button>
         <button type="button" class="btn" id="reset-btn">Reset</button>
       </div>
     </div>
@@ -629,6 +761,26 @@
       </ul>
     </div>
   </footer>
+
+  <div class="modal-backdrop" id="share-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+      <div class="modal-head">
+        <h2 class="modal-title" id="share-modal-title">Share your board</h2>
+        <button type="button" class="modal-close" id="share-close-btn" aria-label="Close share dialog">&times;</button>
+      </div>
+      <div class="modal-preview-wrap">
+        <img class="modal-preview" id="share-preview" alt="Your AI Agency Tier List">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" id="modal-copy-img-btn">Copy image</button>
+        <a class="btn" id="modal-x-link" href="https://x.com/intent/tweet" target="_blank" rel="noopener">Post on X</a>
+        <button type="button" class="btn" id="modal-download-btn">Download</button>
+        <button type="button" class="btn" id="modal-copy-link-btn">Copy link</button>
+        <button type="button" class="btn" id="modal-native-share-btn" hidden>Share…</button>
+      </div>
+      <p class="modal-status" id="modal-status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -737,9 +889,21 @@
       var statusMsgEl = document.getElementById('status-msg');
       var customFormEl = document.getElementById('custom-form');
       var customInputEl = document.getElementById('custom-input');
-      var savePngBtn = document.getElementById('save-png-btn');
-      var copyLinkBtn = document.getElementById('copy-link-btn');
+      var shareBtn = document.getElementById('share-btn');
       var resetBtn = document.getElementById('reset-btn');
+      var shareModalEl = document.getElementById('share-modal');
+      var shareCloseBtn = document.getElementById('share-close-btn');
+      var sharePreviewEl = document.getElementById('share-preview');
+      var modalCopyImgBtn = document.getElementById('modal-copy-img-btn');
+      var modalXLink = document.getElementById('modal-x-link');
+      var modalDownloadBtn = document.getElementById('modal-download-btn');
+      var modalCopyLinkBtn = document.getElementById('modal-copy-link-btn');
+      var modalNativeShareBtn = document.getElementById('modal-native-share-btn');
+      var modalStatusEl = document.getElementById('modal-status');
+
+      var currentExport = null;
+      var currentPreviewUrl = null;
+      var lastFocusedEl = null;
 
       var statusTimer = null;
 
@@ -1139,7 +1303,7 @@
         if (state.zones.unranked.length === 0) {
           var empty = document.createElement('p');
           empty.className = 'tray-empty';
-          empty.textContent = 'All applications ranked. Add your own above or save your PNG for X.';
+          empty.textContent = 'All ranked. Add your own above or share your board.';
           trayBayEl.appendChild(empty);
         } else {
           state.zones.unranked.forEach(function (id) {
@@ -1181,8 +1345,15 @@
         render();
       });
 
-      // Keyboard shortcuts (ignored inside inputs)
+      // Keyboard shortcuts (ignored inside inputs or when share modal is open)
       document.addEventListener('keydown', function (e) {
+        if (!shareModalEl.hidden) {
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            closeShareModal();
+          }
+          return;
+        }
         var active = document.activeElement;
         if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.isContentEditable)) {
           return;
@@ -1201,26 +1372,6 @@
         }
       });
 
-      // Copy board link
-      copyLinkBtn.addEventListener('click', function () {
-        var newHash = encodeHash();
-        if (window.history && window.history.replaceState) {
-          window.history.replaceState(null, '', newHash);
-        } else {
-          window.location.hash = newHash;
-        }
-        var url = window.location.href;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(url).then(function () {
-            setStatus('Board link copied.');
-          }, function () {
-            fallbackCopy(url);
-          });
-        } else {
-          fallbackCopy(url);
-        }
-      });
-
       function fallbackCopy(text) {
         var ta = document.createElement('textarea');
         ta.value = text;
@@ -1229,13 +1380,14 @@
         ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
+        var copied = false;
         try {
-          document.execCommand('copy');
-          setStatus('Board link copied.');
+          copied = document.execCommand('copy');
         } catch (e) {
-          setStatus('Link updated in address bar.');
+          copied = false;
         }
         document.body.removeChild(ta);
+        return copied;
       }
 
       // Reset
@@ -1250,7 +1402,7 @@
         setStatus('Board reset.');
       });
 
-      // Canvas PNG Exporter
+      // Canvas PNG Exporter + Share Modal
       function wrapCanvasText(ctx, text, maxWidth) {
         var words = text.split(/\s+/);
         var lines = [];
@@ -1281,220 +1433,392 @@
         });
       }
 
-      savePngBtn.addEventListener('click', async function () {
+      async function renderBoardExport() {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+
+        var allMap = getAllTilesMap();
+        var neededIconKeys = Object.create(null);
+        TIERS.forEach(function (tier) {
+          state.zones[tier.id].forEach(function (id) {
+            var t = allMap[id];
+            if (t) neededIconKeys[t.icon] = true;
+          });
+        });
+
+        var iconImages = Object.create(null);
+        var keys = Object.keys(neededIconKeys);
+        await Promise.all(keys.map(function (k) {
+          return loadIconImage(k).then(function (img) {
+            iconImages[k] = img;
+          });
+        }));
+
+        var W = 1200;
+        var SCALE = 2;
+        var PAD_X = 48;
+        var HEADER_H = 148;
+        var FOOTER_H = 68;
+        var RAIL_W = 204;
+        var BAY_W = W - PAD_X * 2 - RAIL_W;
+        var BAY_PAD = 12;
+        var COLS = 7;
+        var GAP = 10;
+        var TILE_W = Math.floor((BAY_W - BAY_PAD * 2 - GAP * (COLS - 1)) / COLS);
+        var TILE_H = 84;
+        var EMPTY_ROW_H = 96;
+
+        var rowHeights = TIERS.map(function (tier) {
+          var count = state.zones[tier.id].length;
+          if (count === 0) return EMPTY_ROW_H;
+          var rows = Math.ceil(count / COLS);
+          return BAY_PAD * 2 + rows * TILE_H + (rows - 1) * GAP;
+        });
+
+        var boardH = rowHeights.reduce(function (sum, h) { return sum + h; }, 0);
+        var H = HEADER_H + boardH + FOOTER_H + 24;
+
+        var canvas = document.createElement('canvas');
+        canvas.width = W * SCALE;
+        canvas.height = H * SCALE;
+        var ctx = canvas.getContext('2d');
+        ctx.scale(SCALE, SCALE);
+
+        // Background + 6px top bar
+        ctx.fillStyle = '#FBF9F5';
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#1C1A17';
+        ctx.fillRect(0, 0, W, 6);
+
+        // Header
+        ctx.textBaseline = 'top';
+        ctx.fillStyle = '#9A3B1E';
+        ctx.font = '600 13px Inter, system-ui, sans-serif';
+        ctx.fillText('PRINCEPS', PAD_X, 34);
+
+        ctx.fillStyle = '#1C1A17';
+        ctx.font = '600 36px Newsreader, Georgia, serif';
+        ctx.fillText('The AI Agency Tier List', PAD_X, 56);
+
+        ctx.fillStyle = '#5C574F';
+        ctx.font = '400 17px Inter, system-ui, sans-serif';
+        ctx.fillText('Does it expand what humans can do, or does it do it for them?', PAD_X, 102);
+
+        // Board outer border
+        var boardX = PAD_X;
+        var boardY = HEADER_H;
+        var boardW = W - PAD_X * 2;
+        ctx.strokeStyle = '#E2DBCF';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(boardX + 0.5, boardY + 0.5, boardW - 1, boardH - 1);
+
+        var curY = boardY;
+        TIERS.forEach(function (tier, idx) {
+          var rh = rowHeights[idx];
+
+          // Left rail
+          ctx.fillStyle = tier.color;
+          ctx.fillRect(boardX, curY, RAIL_W, rh);
+
+          // Right bay
+          ctx.fillStyle = '#F3EEE5';
+          ctx.fillRect(boardX + RAIL_W, curY, BAY_W, rh);
+
+          // Row divider
+          if (idx < TIERS.length - 1) {
+            ctx.fillStyle = '#E2DBCF';
+            ctx.fillRect(boardX, curY + rh - 1, boardW, 1);
+          }
+
+          // Rail text
+          ctx.fillStyle = '#FBF9F5';
+          var labelFont = '500 13.5px Inter, system-ui, sans-serif';
+          ctx.font = labelFont;
+          var labelLines = wrapCanvasText(ctx, tier.label, RAIL_W - 32);
+          var textBlockH = 34 + labelLines.length * 17;
+          var textStartY = curY + Math.max(14, (rh - textBlockH) / 2);
+
+          ctx.font = '600 30px Newsreader, Georgia, serif';
+          ctx.fillText(tier.id, boardX + 18, textStartY);
+
+          ctx.font = labelFont;
+          labelLines.forEach(function (line, lIdx) {
+            ctx.fillText(line, boardX + 18, textStartY + 34 + lIdx * 17);
+          });
+
+          // Tiles
+          var tileIds = state.zones[tier.id];
+          tileIds.forEach(function (id, tIdx) {
+            var tile = allMap[id];
+            if (!tile) return;
+            var col = tIdx % COLS;
+            var rowNum = Math.floor(tIdx / COLS);
+            var tx = boardX + RAIL_W + BAY_PAD + col * (TILE_W + GAP);
+            var ty = curY + BAY_PAD + rowNum * (TILE_H + GAP);
+
+            ctx.fillStyle = '#FBF9F5';
+            ctx.fillRect(tx, ty, TILE_W, TILE_H);
+            ctx.strokeStyle = '#D8D0C3';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(tx + 0.5, ty + 0.5, TILE_W - 1, TILE_H - 1);
+
+            var img = iconImages[tile.icon];
+            if (img) {
+              ctx.drawImage(img, tx + (TILE_W - 24) / 2, ty + 12, 24, 24);
+            }
+
+            ctx.fillStyle = '#1C1A17';
+            ctx.font = '600 11.5px Inter, system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            var tileLines = wrapCanvasText(ctx, tile.label, TILE_W - 12).slice(0, 2);
+            var lineH = 14;
+            var labelY = tileLines.length === 1 ? ty + 48 : ty + 43;
+            tileLines.forEach(function (ln, li) {
+              ctx.fillText(ln, tx + TILE_W / 2, labelY + li * lineH);
+            });
+            ctx.textAlign = 'left';
+          });
+
+          curY += rh;
+        });
+
+        // Footer rule & watermark
+        var footerY = boardY + boardH + 20;
+        ctx.fillStyle = '#E2DBCF';
+        ctx.fillRect(PAD_X, footerY, boardW, 1);
+
+        ctx.fillStyle = '#5C574F';
+        ctx.font = '400 14px Inter, system-ui, sans-serif';
+        ctx.fillText('does this expand what humans can do, or does it do it for them?', PAD_X, footerY + 18);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#1C1A17';
+        ctx.font = '600 14px Inter, system-ui, sans-serif';
+        ctx.fillText('princeps · dinoilievski.com/ai-tiers', W - PAD_X, footerY + 18);
+        ctx.textAlign = 'left';
+
+        var blob = await new Promise(function (resolve) {
+          if (canvas.toBlob) {
+            canvas.toBlob(function (b) { resolve(b); }, 'image/png');
+          } else {
+            resolve(null);
+          }
+        });
+        var dataUrl = blob ? null : canvas.toDataURL('image/png');
+
+        return { canvas: canvas, blob: blob, dataUrl: dataUrl };
+      }
+
+      function getCanonicalShareUrl(hash) {
+        return 'https://dinoilievski.com/ai-tiers/' + hash;
+      }
+
+      function buildXIntentUrl(hash) {
+        var allMap = getAllTilesMap();
+        var nonEmpty = [];
+        TIERS.forEach(function (tier) {
+          var ids = state.zones[tier.id];
+          if (ids.length > 0) {
+            var names = ids.slice(0, 3).map(function (id) {
+              return allMap[id] ? allMap[id].label.toLowerCase().replace(/\./g, '') : '';
+            }).filter(Boolean);
+            if (names.length > 0) {
+              nonEmpty.push(tier.id.toLowerCase() + ' tier: ' + names.join(', '));
+            }
+          }
+        });
+
+        var lines = [];
+        if (nonEmpty.length === 1) {
+          lines.push(nonEmpty[0]);
+        } else if (nonEmpty.length >= 2) {
+          lines.push(nonEmpty[0]);
+          lines.push(nonEmpty[nonEmpty.length - 1]);
+        }
+
+        var shareUrl = getCanonicalShareUrl(hash);
+        var tweetText = lines.length > 0 ? lines.join('\n') + '\n\n' + shareUrl : shareUrl;
+        return 'https://x.com/intent/tweet?text=' + encodeURIComponent(tweetText);
+      }
+
+      function triggerBoardDownload(exp) {
+        if (!exp) return;
+        if (exp.blob) {
+          var blobUrl = URL.createObjectURL(exp.blob);
+          var a = document.createElement('a');
+          a.href = blobUrl;
+          a.download = 'ai-agency-tier-list.png';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 2000);
+        } else if (exp.dataUrl) {
+          var a2 = document.createElement('a');
+          a2.href = exp.dataUrl;
+          a2.download = 'ai-agency-tier-list.png';
+          document.body.appendChild(a2);
+          a2.click();
+          document.body.removeChild(a2);
+        }
+      }
+
+      function canCopyImageToClipboard() {
+        return Boolean(
+          navigator.clipboard &&
+          navigator.clipboard.write &&
+          typeof window.ClipboardItem === 'function'
+        );
+      }
+
+      async function copyImageToClipboard(exp) {
+        if (!exp || !exp.blob || !canCopyImageToClipboard()) return false;
+        try {
+          var item = new window.ClipboardItem({ 'image/png': exp.blob });
+          await navigator.clipboard.write([item]);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function closeShareModal() {
+        shareModalEl.hidden = true;
+        modalStatusEl.textContent = '';
+        if (currentPreviewUrl) {
+          URL.revokeObjectURL(currentPreviewUrl);
+          currentPreviewUrl = null;
+        }
+        sharePreviewEl.removeAttribute('src');
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+          lastFocusedEl.focus();
+          lastFocusedEl = null;
+        }
+      }
+
+      shareBtn.addEventListener('click', async function () {
         var totalTiles = BUILTIN_TILES.length + state.customTiles.length;
         var rankedCount = totalTiles - state.zones.unranked.length;
         if (rankedCount === 0) {
-          setStatus('Rank at least one tile before saving your PNG.');
+          setStatus('Rank at least one tile to share.');
           return;
         }
 
-        savePngBtn.disabled = true;
-        setStatus('Rendering PNG…');
+        shareBtn.disabled = true;
+        setStatus('Preparing board…');
 
         try {
-          if (document.fonts && document.fonts.ready) {
-            await document.fonts.ready;
-          }
-
-          var allMap = getAllTilesMap();
-          var neededIconKeys = Object.create(null);
-          TIERS.forEach(function (tier) {
-            state.zones[tier.id].forEach(function (id) {
-              var t = allMap[id];
-              if (t) neededIconKeys[t.icon] = true;
-            });
-          });
-
-          var iconImages = Object.create(null);
-          var keys = Object.keys(neededIconKeys);
-          await Promise.all(keys.map(function (k) {
-            return loadIconImage(k).then(function (img) {
-              iconImages[k] = img;
-            });
-          }));
-
-          var W = 1200;
-          var SCALE = 2;
-          var PAD_X = 48;
-          var HEADER_H = 148;
-          var FOOTER_H = 68;
-          var RAIL_W = 204;
-          var BAY_W = W - PAD_X * 2 - RAIL_W;
-          var BAY_PAD = 12;
-          var COLS = 7;
-          var GAP = 10;
-          var TILE_W = Math.floor((BAY_W - BAY_PAD * 2 - GAP * (COLS - 1)) / COLS); // 116px
-          var TILE_H = 84;
-          var EMPTY_ROW_H = 96;
-
-          var rowHeights = TIERS.map(function (tier) {
-            var count = state.zones[tier.id].length;
-            if (count === 0) return EMPTY_ROW_H;
-            var rows = Math.ceil(count / COLS);
-            return BAY_PAD * 2 + rows * TILE_H + (rows - 1) * GAP;
-          });
-
-          var boardH = rowHeights.reduce(function (sum, h) { return sum + h; }, 0);
-          var H = HEADER_H + boardH + FOOTER_H + 24;
-
-          var canvas = document.createElement('canvas');
-          canvas.width = W * SCALE;
-          canvas.height = H * SCALE;
-          var ctx = canvas.getContext('2d');
-          ctx.scale(SCALE, SCALE);
-
-          // Background + 6px top bar
-          ctx.fillStyle = '#FBF9F5';
-          ctx.fillRect(0, 0, W, H);
-          ctx.fillStyle = '#1C1A17';
-          ctx.fillRect(0, 0, W, 6);
-
-          // Header
-          ctx.textBaseline = 'top';
-          ctx.fillStyle = '#9A3B1E';
-          ctx.font = '600 13px Inter, system-ui, sans-serif';
-          ctx.fillText('PRINCEPS', PAD_X, 34);
-
-          ctx.fillStyle = '#1C1A17';
-          ctx.font = '600 36px Newsreader, Georgia, serif';
-          ctx.fillText('The AI Agency Tier List', PAD_X, 56);
-
-          ctx.fillStyle = '#5C574F';
-          ctx.font = '400 17px Inter, system-ui, sans-serif';
-          ctx.fillText('Does it expand what humans can do, or does it do it for them?', PAD_X, 102);
-
-          // Board outer border
-          var boardX = PAD_X;
-          var boardY = HEADER_H;
-          var boardW = W - PAD_X * 2;
-          ctx.strokeStyle = '#E2DBCF';
-          ctx.lineWidth = 1;
-          ctx.strokeRect(boardX + 0.5, boardY + 0.5, boardW - 1, boardH - 1);
-
-          var curY = boardY;
-          TIERS.forEach(function (tier, idx) {
-            var rh = rowHeights[idx];
-
-            // Left rail
-            ctx.fillStyle = tier.color;
-            ctx.fillRect(boardX, curY, RAIL_W, rh);
-
-            // Right bay
-            ctx.fillStyle = '#F3EEE5';
-            ctx.fillRect(boardX + RAIL_W, curY, BAY_W, rh);
-
-            // Row divider
-            if (idx < TIERS.length - 1) {
-              ctx.fillStyle = '#E2DBCF';
-              ctx.fillRect(boardX, curY + rh - 1, boardW, 1);
-            }
-
-            // Rail text
-            ctx.fillStyle = '#FBF9F5';
-            ctx.font = '600 30px Newsreader, Georgia, serif';
-            var labelFont = '500 13.5px Inter, system-ui, sans-serif';
-            ctx.font = labelFont;
-            var labelLines = wrapCanvasText(ctx, tier.label, RAIL_W - 32);
-            var textBlockH = 34 + labelLines.length * 17;
-            var textStartY = curY + Math.max(14, (rh - textBlockH) / 2);
-
-            ctx.font = '600 30px Newsreader, Georgia, serif';
-            ctx.fillText(tier.id, boardX + 18, textStartY);
-
-            ctx.font = labelFont;
-            labelLines.forEach(function (line, lIdx) {
-              ctx.fillText(line, boardX + 18, textStartY + 34 + lIdx * 17);
-            });
-
-            // Tiles
-            var tileIds = state.zones[tier.id];
-            tileIds.forEach(function (id, tIdx) {
-              var tile = allMap[id];
-              if (!tile) return;
-              var col = tIdx % COLS;
-              var rowNum = Math.floor(tIdx / COLS);
-              var tx = boardX + RAIL_W + BAY_PAD + col * (TILE_W + GAP);
-              var ty = curY + BAY_PAD + rowNum * (TILE_H + GAP);
-
-              ctx.fillStyle = '#FBF9F5';
-              ctx.fillRect(tx, ty, TILE_W, TILE_H);
-              ctx.strokeStyle = '#D8D0C3';
-              ctx.lineWidth = 1;
-              ctx.strokeRect(tx + 0.5, ty + 0.5, TILE_W - 1, TILE_H - 1);
-
-              var img = iconImages[tile.icon];
-              if (img) {
-                ctx.drawImage(img, tx + (TILE_W - 24) / 2, ty + 12, 24, 24);
-              }
-
-              ctx.fillStyle = '#1C1A17';
-              ctx.font = '600 11.5px Inter, system-ui, sans-serif';
-              ctx.textAlign = 'center';
-              var tileLines = wrapCanvasText(ctx, tile.label, TILE_W - 12).slice(0, 2);
-              var lineH = 14;
-              var labelY = tileLines.length === 1 ? ty + 48 : ty + 43;
-              tileLines.forEach(function (ln, li) {
-                ctx.fillText(ln, tx + TILE_W / 2, labelY + li * lineH);
-              });
-              ctx.textAlign = 'left';
-            });
-
-            curY += rh;
-          });
-
-          // Footer rule & watermark
-          var footerY = boardY + boardH + 20;
-          ctx.fillStyle = '#E2DBCF';
-          ctx.fillRect(PAD_X, footerY, boardW, 1);
-
-          ctx.fillStyle = '#5C574F';
-          ctx.font = '400 14px Inter, system-ui, sans-serif';
-          ctx.fillText('does this expand what humans can do, or does it do it for them?', PAD_X, footerY + 18);
-
-          ctx.textAlign = 'right';
-          ctx.fillStyle = '#1C1A17';
-          ctx.font = '600 14px Inter, system-ui, sans-serif';
-          ctx.fillText('princeps · dinoilievski.com/ai-tiers', W - PAD_X, footerY + 18);
-          ctx.textAlign = 'left';
-
-          // Download
-          if (canvas.toBlob) {
-            canvas.toBlob(function (blob) {
-              if (!blob) {
-                triggerDataUrlDownload(canvas);
-                return;
-              }
-              var blobUrl = URL.createObjectURL(blob);
-              var a = document.createElement('a');
-              a.href = blobUrl;
-              a.download = 'ai-agency-tier-list.png';
-              document.body.appendChild(a);
-              a.click();
-              document.body.removeChild(a);
-              setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 2000);
-              setStatus('Saved ai-agency-tier-list.png.');
-            }, 'image/png');
+          var newHash = encodeHash();
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', newHash);
           } else {
-            triggerDataUrlDownload(canvas);
+            window.location.hash = newHash;
           }
+
+          var exp = await renderBoardExport();
+          currentExport = exp;
+
+          if (currentPreviewUrl) {
+            URL.revokeObjectURL(currentPreviewUrl);
+            currentPreviewUrl = null;
+          }
+          if (exp.blob) {
+            currentPreviewUrl = URL.createObjectURL(exp.blob);
+            sharePreviewEl.src = currentPreviewUrl;
+          } else if (exp.dataUrl) {
+            sharePreviewEl.src = exp.dataUrl;
+          }
+
+          modalXLink.href = buildXIntentUrl(newHash);
+          modalStatusEl.textContent = '';
+
+          // Native share button only when OS supports file sharing
+          var canNativeFileShare = false;
+          if (exp.blob && navigator.canShare && typeof File === 'function') {
+            try {
+              var testFile = new File([exp.blob], 'ai-agency-tier-list.png', { type: 'image/png' });
+              canNativeFileShare = navigator.canShare({ files: [testFile] });
+            } catch (e) {
+              canNativeFileShare = false;
+            }
+          }
+          modalNativeShareBtn.hidden = !canNativeFileShare;
+
+          lastFocusedEl = document.activeElement;
+          shareModalEl.hidden = false;
+          setStatus('');
+          shareCloseBtn.focus();
         } catch (err) {
-          setStatus('Could not export PNG.');
+          setStatus('Could not render board.');
         } finally {
-          savePngBtn.disabled = false;
+          shareBtn.disabled = false;
         }
       });
 
-      function triggerDataUrlDownload(canvas) {
-        var url = canvas.toDataURL('image/png');
-        var a = document.createElement('a');
-        a.href = url;
-        a.download = 'ai-agency-tier-list.png';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setStatus('Saved ai-agency-tier-list.png.');
-      }
+      shareCloseBtn.addEventListener('click', closeShareModal);
+      shareModalEl.addEventListener('click', function (e) {
+        if (e.target === shareModalEl) closeShareModal();
+      });
+
+      modalCopyImgBtn.addEventListener('click', async function () {
+        if (!currentExport) return;
+        var ok = await copyImageToClipboard(currentExport);
+        if (ok) {
+          modalStatusEl.textContent = 'Image copied — paste anywhere.';
+        } else {
+          triggerBoardDownload(currentExport);
+          modalStatusEl.textContent = 'Image downloaded.';
+        }
+      });
+
+      modalXLink.addEventListener('click', function () {
+        if (!currentExport) return;
+        copyImageToClipboard(currentExport).then(function (ok) {
+          modalStatusEl.textContent = ok
+            ? 'Opened X — paste the image into your post.'
+            : 'Opened X with your board link.';
+        });
+      });
+
+      modalDownloadBtn.addEventListener('click', function () {
+        if (!currentExport) return;
+        triggerBoardDownload(currentExport);
+        modalStatusEl.textContent = 'Image downloaded.';
+      });
+
+      modalCopyLinkBtn.addEventListener('click', function () {
+        var newHash = encodeHash();
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', newHash);
+        } else {
+          window.location.hash = newHash;
+        }
+        var url = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () {
+            modalStatusEl.textContent = 'Link copied.';
+          }, function () {
+            modalStatusEl.textContent = fallbackCopy(url) ? 'Link copied.' : 'Link updated in address bar.';
+          });
+        } else {
+          modalStatusEl.textContent = fallbackCopy(url) ? 'Link copied.' : 'Link updated in address bar.';
+        }
+      });
+
+      modalNativeShareBtn.addEventListener('click', async function () {
+        if (!currentExport || !currentExport.blob || !navigator.share) return;
+        try {
+          var file = new File([currentExport.blob], 'ai-agency-tier-list.png', { type: 'image/png' });
+          await navigator.share({
+            files: [file],
+            title: 'The AI Agency Tier List',
+            url: getCanonicalShareUrl(encodeHash())
+          });
+          modalStatusEl.textContent = 'Shared.';
+        } catch (e) {
+          // Ignore user cancel
+        }
+      });
 
       // Init
       if (!parseHash(window.location.hash)) {
