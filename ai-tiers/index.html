@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The AI Agency Tier List — Princeps · Dino Ilievski</title>
+  <meta name="description" content="Does it expand what humans can do, or does it do it for them? Rank 20 real applications of AI — from frontier tools to grain doles — and export your board.">
+  <meta name="author" content="Dino Ilievski">
+  <link rel="canonical" href="https://dinoilievski.com/ai-tiers/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="The AI Agency Tier List — Princeps">
+  <meta property="og:description" content="Does it expand what humans can do, or does it do it for them? Rank 20 real applications of AI — from frontier tools to grain doles — and export your board.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dinoilievski.com/ai-tiers/">
+  <meta property="og:image" content="https://dinoilievski.com/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The AI Agency Tier List — Princeps">
+  <meta name="twitter:description" content="Does it expand what humans can do, or does it do it for them? Rank 20 real applications of AI — from frontier tools to grain doles — and export your board.">
+  <meta name="twitter:image" content="https://dinoilievski.com/og.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FBF9F5;
+      --bg-deep: #F3EEE5;
+      --ink: #1C1A17;
+      --ink-soft: #5C574F;
+      --rule: #E2DBCF;
+      --tile-border: #D8D0C3;
+      --accent: #9A3B1E;
+      --measure: 60rem;
+      --serif: Newsreader, Georgia, serif;
+      --sans: Inter, system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg);
+      overflow-x: clip;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.55;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+
+    a {
+      color: inherit;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:hover {
+      color: var(--accent);
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    .tile:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      max-width: var(--measure);
+      margin: 0 auto;
+      padding-inline: clamp(1rem, 4vw, 2rem);
+    }
+
+    /* Header */
+    .site-header {
+      border-top: 6px solid var(--ink);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px 32px;
+      flex-wrap: wrap;
+      padding-top: 1.75rem;
+    }
+
+    .brand {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 22px;
+      list-style: none;
+    }
+
+    .nav a {
+      display: inline-block;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      text-decoration: none;
+      padding-block: 0.35rem;
+      line-height: 1.3;
+    }
+
+    .nav a:hover {
+      color: var(--ink);
+    }
+
+    /* Masthead */
+    .masthead {
+      padding: 2.25rem 0 1.5rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .kicker {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4.5vw, 2.85rem);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.75rem;
+    }
+
+    .lead {
+      max-width: 44rem;
+      font-size: 1.02rem;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      flex-wrap: wrap;
+      padding: 1rem 0;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .ranked-count {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .status-msg {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 500;
+      min-height: 1.25em;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--tile-border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.5rem 0.9rem;
+      border-radius: 3px;
+      cursor: pointer;
+      line-height: 1.2;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--ink);
+      background: var(--bg-deep);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: #7F2F17;
+      border-color: #7F2F17;
+      color: var(--bg);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    /* Tier Board */
+    .board {
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--bg-deep);
+    }
+
+    .tier-row {
+      display: grid;
+      grid-template-columns: 184px 1fr;
+      min-height: 92px;
+      border-bottom: 1px solid var(--rule);
+      transition: background-color 0.12s ease;
+    }
+
+    .tier-row:last-child {
+      border-bottom: none;
+    }
+
+    .tier-rail {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0.75rem 0.9rem;
+      color: var(--bg);
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .tier-letter {
+      font-family: var(--serif);
+      font-size: 1.85rem;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.25rem;
+    }
+
+    .tier-label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      line-height: 1.25;
+      opacity: 0.95;
+    }
+
+    .tier-bay {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      align-content: flex-start;
+      gap: 0.5rem;
+      padding: 0.65rem;
+      background: var(--bg-deep);
+      min-height: 92px;
+      cursor: pointer;
+      transition: background-color 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .tier-row.is-drop-target .tier-bay,
+    .tray-bay.is-drop-target {
+      background: #EAE2D3;
+      box-shadow: inset 0 0 0 2px var(--accent);
+    }
+
+    .board.has-selection .tier-bay:hover {
+      background: #ECE4D6;
+    }
+
+    .tier-empty-hint {
+      font-size: 0.78rem;
+      color: #8C8478;
+      align-self: center;
+      padding-left: 0.35rem;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Info Strip */
+    .info-strip {
+      display: flex;
+      align-items: center;
+      min-height: 3.1rem;
+      margin: 0.85rem 0;
+      padding: 0.6rem 0.9rem;
+      background: var(--bg-deep);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      line-height: 1.4;
+    }
+
+    .info-strip strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Tiles */
+    .tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      width: 106px;
+      min-height: 76px;
+      padding: 0.55rem 0.4rem;
+      background: var(--bg);
+      border: 1px solid var(--tile-border);
+      border-radius: 3px;
+      color: var(--ink);
+      text-align: center;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      transition: border-color 0.12s ease, transform 0.1s ease, box-shadow 0.12s ease;
+    }
+
+    .tile:hover {
+      border-color: var(--ink);
+    }
+
+    .tile.is-dragging {
+      opacity: 0.45;
+      cursor: grabbing;
+    }
+
+    .tile.is-selected {
+      border: 2px solid var(--accent);
+      box-shadow: 0 2px 8px rgba(154, 59, 30, 0.16);
+    }
+
+    .tile-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      pointer-events: none;
+    }
+
+    .tile-icon svg {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+
+    .tile-name {
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      pointer-events: none;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .tile-remove {
+      position: absolute;
+      top: 2px;
+      right: 3px;
+      width: 18px;
+      height: 18px;
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 0.85rem;
+      line-height: 1;
+      cursor: pointer;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tile-remove:hover {
+      color: var(--accent);
+      background: var(--bg-deep);
+    }
+
+    /* Unranked Tray */
+    .tray-section {
+      margin-top: 0.5rem;
+    }
+
+    .tray-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.65rem;
+    }
+
+    .tray-title {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .custom-form {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .custom-input {
+      width: 210px;
+      padding: 0.42rem 0.65rem;
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--tile-border);
+      border-radius: 3px;
+    }
+
+    .custom-input::placeholder {
+      color: #8C8478;
+    }
+
+    .tray-bay {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 0.55rem;
+      min-height: 104px;
+      padding: 0.75rem;
+      background: var(--bg-deep);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      transition: background-color 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .tray-empty {
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      padding: 0.35rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 3rem;
+      padding: 1.75rem 0 2.5rem;
+      border-top: 1px solid var(--rule);
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+    }
+
+    .footer-cta {
+      margin-bottom: 0.65rem;
+      color: var(--ink);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.25rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .tier-row {
+        grid-template-columns: 102px 1fr;
+        min-height: 84px;
+      }
+
+      .tier-rail {
+        padding: 0.6rem 0.55rem;
+      }
+
+      .tier-letter {
+        font-size: 1.45rem;
+      }
+
+      .tier-label {
+        font-size: 0.68rem;
+        line-height: 1.2;
+      }
+
+      .tier-bay {
+        padding: 0.45rem;
+        gap: 0.4rem;
+        min-height: 84px;
+      }
+
+      .tile {
+        width: 88px;
+        min-height: 68px;
+        padding: 0.45rem 0.3rem;
+      }
+
+      .tile-icon svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .tile-name {
+        font-size: 0.67rem;
+      }
+
+      .custom-input {
+        width: 175px;
+      }
+    }
+  </style>
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Dino Ilievski</a>
+      <ul class="nav">
+        <li><a href="../index.html#show">Show</a></li>
+        <li><a href="../writing/no-grain-doles.html">Manifesto</a></li>
+        <li><a href="https://x.com/realkdi" target="_blank" rel="noopener">X</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="masthead">
+      <p class="kicker">Princeps · Interactive</p>
+      <h1>The AI Agency Tier List</h1>
+      <p class="lead">Does it expand what humans can do, or does it do it for them? Rank 20 real applications of AI — from frontier tools to grain doles — and export your board.</p>
+    </section>
+
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <span class="ranked-count" id="ranked-count">0 / 20 ranked</span>
+        <span class="status-msg" id="status-msg" role="status" aria-live="polite"></span>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" class="btn btn-primary" id="save-png-btn">Save PNG for X</button>
+        <button type="button" class="btn" id="copy-link-btn">Copy board link</button>
+        <button type="button" class="btn" id="reset-btn">Reset</button>
+      </div>
+    </div>
+
+    <section class="board" id="board" aria-label="AI Agency Tier List"></section>
+
+    <div class="info-strip" id="info-strip">
+      Drag any tile into a tier, or click a tile then click a tier (or press S–F).
+    </div>
+
+    <section class="tray-section" aria-label="Unranked applications">
+      <div class="tray-header">
+        <h2 class="tray-title">Unranked applications</h2>
+        <form class="custom-form" id="custom-form">
+          <input
+            type="text"
+            class="custom-input"
+            id="custom-input"
+            maxlength="24"
+            placeholder="Add an AI app or startup…"
+            aria-label="Add a custom AI app or startup"
+          >
+          <button type="submit" class="btn">+ Add</button>
+        </form>
+      </div>
+      <div class="tray-bay" id="tray-bay" data-zone="unranked"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-cta">Read the thesis behind the board: <a href="../writing/no-grain-doles.html"><em>No Grain Doles</em></a> · <a href="../index.html#show">Princeps</a> launches January 16, 2027 (Episode 1 January 19).</p>
+      <ul class="footer-links">
+        <li><a href="https://www.youtube.com/@realkdi" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="https://x.com/realkdi" target="_blank" rel="noopener">X</a></li>
+        <li><a href="https://www.tiktok.com/@realkdi" target="_blank" rel="noopener">TikTok</a></li>
+        <li><a href="../index.html#guests">Come on the show</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var TIERS = [
+        {
+          id: 'S',
+          label: 'Expands the frontier',
+          meaning: 'Longer lives, new habitats, more humans, harder fights',
+          color: '#9A3B1E'
+        },
+        {
+          id: 'A',
+          label: 'Hands you the stick',
+          meaning: 'Amplifies human skill, judgment, and mastery',
+          color: '#2F5241'
+        },
+        {
+          id: 'B',
+          label: 'Ends drudgery',
+          meaning: 'Removes degrading struggle — useful, not sacred',
+          color: '#3B5266'
+        },
+        {
+          id: 'C',
+          label: 'Coasting',
+          meaning: 'Convenient, slightly numbing, easy to drift',
+          color: '#8C6B32'
+        },
+        {
+          id: 'D',
+          label: 'AI take the wheel',
+          meaning: 'Quietly atrophies human skill (Air France 447)',
+          color: '#6E473B'
+        },
+        {
+          id: 'F',
+          label: 'Grain dole',
+          meaning: 'Pure bread and circuses',
+          color: '#1C1A17'
+        }
+      ];
+
+      var ICONS = {
+        dna: '<path d="M7 4c0 4 10 4 10 8s-10 4-10 8"/><path d="M17 4c0 4-10 4-10 8s10 4 10 8"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="17" x2="16" y2="17"/>',
+        orbit: '<circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-24 12 12)"/>',
+        atom: '<circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(-30 12 12)"/>',
+        cell: '<circle cx="9.5" cy="12" r="5.5"/><circle cx="14.5" cy="12" r="5.5"/><circle cx="8.5" cy="12" r="1.4"/><circle cx="15.5" cy="12" r="1.4"/>',
+        wave: '<path d="M3 12h3l2-6 3 12 3-9 2 5 2-2h3"/>',
+        compass: '<circle cx="12" cy="5" r="1.8"/><path d="M11 7L6.5 19"/><path d="M13 7l4.5 12"/><path d="M6.5 14.5a9 9 0 0 0 11 0"/>',
+        cube: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/><path d="M12 12L4 7.5"/>',
+        code: '<polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/><line x1="13.5" y1="5.5" x2="10.5" y2="18.5"/>',
+        merge: '<circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 8v8"/><path d="M8 6c4 0 5 6 8 6"/><path d="M8 18c4 0 5-6 8-6"/>',
+        book: '<path d="M2 6.5C5 5.5 9 6 12 8c3-2 7-2.5 10-1.5V18c-3-1-7-.5-10 1.5-3-2-7-2.5-10-1.5V6.5z"/><line x1="12" y1="8" x2="12" y2="19.5"/><path d="M16 3.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/>',
+        page: '<path d="M6 3h9l4 4v14H6V3z"/><polyline points="15 3 15 7 19 7"/><line x1="9" y1="11" x2="16" y2="11"/><line x1="9" y1="14.5" x2="16" y2="14.5"/><line x1="9" y1="18" x2="13" y2="18"/>',
+        wheel: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><line x1="12" y1="3.5" x2="12" y2="9.8"/><line x1="4.5" y1="15.5" x2="10" y2="12.8"/><line x1="19.5" y1="15.5" x2="14" y2="12.8"/>',
+        home: '<path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9.5z"/><path d="M12 11l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z"/>',
+        summary: '<rect x="4" y="4" width="16" height="16" rx="2"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="13" y2="13"/><line x1="8" y1="17" x2="11" y2="17"/>',
+        plane: '<path d="M21 3L3 10.5l7 2.8L13.5 21 21 3z"/><line x1="10" y1="13.3" x2="21" y2="3"/>',
+        therapy: '<path d="M4 5h16v11H9l-5 4V5z"/><path d="M12 13.5s-3-1.8-3-3.7a1.7 1.7 0 0 1 3-1 1.7 1.7 0 0 1 3 1c0 1.9-3 3.7-3 3.7z"/>',
+        media: '<rect x="3" y="5" width="18" height="14" rx="1.5"/><line x1="7" y1="5" x2="7" y2="19"/><line x1="17" y1="5" x2="17" y2="19"/><polygon points="10.5 9.5 15 12 10.5 14.5 10.5 9.5"/>',
+        companion: '<rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="10.2" cy="12" r="2.7"/><circle cx="13.8" cy="12" r="2.7"/>',
+        infinity: '<path d="M18.1 8.5c-2.2 0-3.8 2-6.1 3.5-2.3 1.5-3.9 3.5-6.1 3.5a3.5 3.5 0 1 1 0-7c2.2 0 3.8 2 6.1 3.5 2.3 1.5 3.9 3.5 6.1 3.5a3.5 3.5 0 1 0 0-7z"/>',
+        emptychair: '<path d="M7 4v9h10"/><line x1="7" y1="13" x2="7" y2="20"/><line x1="17" y1="13" x2="17" y2="20"/><circle cx="15" cy="7.5" r="2.3"/>',
+        custom: '<path d="M12 3l1.9 4.8L19 9.7l-4.2 3.3 1.3 5-4.1-2.8L7.9 18l1.3-5L5 9.7l5.1-1.9L12 3z"/>'
+      };
+
+      var BUILTIN_TILES = [
+        { id: '0', label: 'Drug discovery', clarifier: 'Designing molecules to cure disease and extend healthy lifespan', icon: 'dna' },
+        { id: '1', label: 'Space & sea bots', clarifier: 'Robotics pushing human presence into orbit, Mars, and deep oceans', icon: 'orbit' },
+        { id: '2', label: 'Fusion & materials', clarifier: 'Simulating plasma and new alloys to unlock abundant energy', icon: 'atom' },
+        { id: '3', label: 'Fertility & genetics', clarifier: 'Helping more families have healthy children', icon: 'cell' },
+        { id: '4', label: 'Brain interfaces', clarifier: 'Direct links restoring or expanding human capability', icon: 'wave' },
+        { id: '5', label: 'Math & science AI', clarifier: 'Finding proofs and hypotheses humans test and build on', icon: 'compass' },
+        { id: '6', label: 'Engineering CAD', clarifier: 'Exploring thousands of physical designs while a human engineer steers', icon: 'cube' },
+        { id: '7', label: 'Coding copilots', clarifier: 'AI drafts lines while you own the architecture and judgment', icon: 'code' },
+        { id: '8', label: 'Autonomous PR agents', clarifier: 'Agents writing and shipping production code nobody reviewed', icon: 'merge' },
+        { id: '9', label: 'Socratic tutors', clarifier: 'Personal coaches that push learners through hard problems', icon: 'book' },
+        { id: '10', label: 'AI essay writers', clarifier: 'Generating papers, emails, and arguments you never thought through', icon: 'page' },
+        { id: '11', label: 'Self-driving cars', clarifier: 'Handing daily driving over to autonomous vehicles', icon: 'wheel' },
+        { id: '12', label: 'Home chore bots', clarifier: 'Robots doing dishes, laundry, and repetitive domestic drudgery', icon: 'home' },
+        { id: '13', label: 'Meeting summaries', clarifier: 'Auto-digesting calls and docs so you skip reading or listening', icon: 'summary' },
+        { id: '14', label: 'AI sales SDRs', clarifier: 'Automated agents cold-emailing and pitching humans at scale', icon: 'plane' },
+        { id: '15', label: 'AI therapists', clarifier: 'Always-available models replacing human counsel and friction', icon: 'therapy' },
+        { id: '16', label: 'AI music & film', clarifier: 'Prompt-to-media entertainment generated on demand', icon: 'media' },
+        { id: '17', label: 'AI companions', clarifier: 'Synthetic friends and partners engineered to never push back', icon: 'companion' },
+        { id: '18', label: 'Algorithmic feeds', clarifier: 'Ranking engines tuned to keep you scrolling instead of choosing', icon: 'infinity' },
+        { id: '19', label: 'Zero-human startups', clarifier: 'Companies run end-to-end by agents with humans cut out', icon: 'emptychair' }
+      ];
+
+      var DEFAULT_INFO = 'Drag any tile into a tier, or click a tile then click a tier (or press S–F).';
+      var MAX_CUSTOM_TILES = 12;
+
+      var state = {
+        zones: { S: [], A: [], B: [], C: [], D: [], F: [], unranked: [] },
+        customTiles: [],
+        selectedId: null,
+        draggingId: null
+      };
+
+      var boardEl = document.getElementById('board');
+      var trayBayEl = document.getElementById('tray-bay');
+      var infoStripEl = document.getElementById('info-strip');
+      var rankedCountEl = document.getElementById('ranked-count');
+      var statusMsgEl = document.getElementById('status-msg');
+      var customFormEl = document.getElementById('custom-form');
+      var customInputEl = document.getElementById('custom-input');
+      var savePngBtn = document.getElementById('save-png-btn');
+      var copyLinkBtn = document.getElementById('copy-link-btn');
+      var resetBtn = document.getElementById('reset-btn');
+
+      var statusTimer = null;
+
+      function setStatus(msg) {
+        statusMsgEl.textContent = msg;
+        if (statusTimer) clearTimeout(statusTimer);
+        if (msg) {
+          statusTimer = setTimeout(function () {
+            statusMsgEl.textContent = '';
+          }, 3200);
+        }
+      }
+
+      function buildSvgString(iconKey) {
+        var inner = ICONS[iconKey] || ICONS.custom;
+        return '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1C1A17" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + inner + '</svg>';
+      }
+
+      function getAllTilesMap() {
+        var map = Object.create(null);
+        BUILTIN_TILES.forEach(function (t) { map[t.id] = t; });
+        state.customTiles.forEach(function (t) { map[t.id] = t; });
+        return map;
+      }
+
+      function getTile(id) {
+        for (var i = 0; i < BUILTIN_TILES.length; i++) {
+          if (BUILTIN_TILES[i].id === id) return BUILTIN_TILES[i];
+        }
+        for (var j = 0; j < state.customTiles.length; j++) {
+          if (state.customTiles[j].id === id) return state.customTiles[j];
+        }
+        return null;
+      }
+
+      function resetToDefault() {
+        state.zones = {
+          S: [], A: [], B: [], C: [], D: [], F: [],
+          unranked: BUILTIN_TILES.map(function (t) { return t.id; })
+        };
+        state.customTiles = [];
+        state.selectedId = null;
+        state.draggingId = null;
+      }
+
+      function encodeHash() {
+        var parts = [];
+        TIERS.forEach(function (tier) {
+          var arr = state.zones[tier.id];
+          if (arr.length > 0) {
+            parts.push(tier.id + ':' + arr.join(','));
+          }
+        });
+        var hash = '#v1=' + parts.join('|');
+        if (state.customTiles.length > 0) {
+          var cEncoded = state.customTiles.map(function (t) {
+            return encodeURIComponent(t.label);
+          }).join(',');
+          hash += ';c=' + cEncoded;
+        }
+        return hash;
+      }
+
+      function parseHash(rawHash) {
+        if (!rawHash || rawHash.indexOf('#v1=') !== 0) return false;
+        var body = rawHash.slice(4);
+        var segments = body.split(';');
+        var boardPart = segments[0] || '';
+        var customPart = '';
+        for (var s = 1; s < segments.length; s++) {
+          if (segments[s].indexOf('c=') === 0) {
+            customPart = segments[s].slice(2);
+          }
+        }
+
+        var parsedCustom = [];
+        if (customPart) {
+          var rawCustom = customPart.split(',');
+          for (var i = 0; i < rawCustom.length && parsedCustom.length < MAX_CUSTOM_TILES; i++) {
+            try {
+              var decoded = decodeURIComponent(rawCustom[i]).trim().slice(0, 24);
+              if (decoded) {
+                parsedCustom.push({
+                  id: 'c' + parsedCustom.length,
+                  label: decoded,
+                  clarifier: 'Custom AI application added to the board',
+                  icon: 'custom',
+                  isCustom: true
+                });
+              }
+            } catch (e) {
+              // Ignore malformed custom item
+            }
+          }
+        }
+
+        var validMap = Object.create(null);
+        BUILTIN_TILES.forEach(function (t) { validMap[t.id] = true; });
+        parsedCustom.forEach(function (t) { validMap[t.id] = true; });
+
+        var newZones = { S: [], A: [], B: [], C: [], D: [], F: [], unranked: [] };
+        var seen = Object.create(null);
+
+        if (boardPart) {
+          var tierChunks = boardPart.split('|');
+          for (var k = 0; k < tierChunks.length; k++) {
+            var chunk = tierChunks[k];
+            var colonIdx = chunk.indexOf(':');
+            if (colonIdx === -1) continue;
+            var tId = chunk.slice(0, colonIdx);
+            if (!newZones[tId] || tId === 'unranked') continue;
+            var ids = chunk.slice(colonIdx + 1).split(',');
+            for (var m = 0; m < ids.length; m++) {
+              var item = ids[m].trim();
+              if (validMap[item] && !seen[item]) {
+                newZones[tId].push(item);
+                seen[item] = true;
+              }
+            }
+          }
+        }
+
+        BUILTIN_TILES.forEach(function (t) {
+          if (!seen[t.id]) newZones.unranked.push(t.id);
+        });
+        parsedCustom.forEach(function (t) {
+          if (!seen[t.id]) newZones.unranked.push(t.id);
+        });
+
+        state.customTiles = parsedCustom;
+        state.zones = newZones;
+        state.selectedId = null;
+        return true;
+      }
+
+      function showInfo(tileId) {
+        if (!tileId) {
+          infoStripEl.textContent = DEFAULT_INFO;
+          return;
+        }
+        var tile = getTile(tileId);
+        if (!tile) {
+          infoStripEl.textContent = DEFAULT_INFO;
+          return;
+        }
+        infoStripEl.textContent = '';
+        var strong = document.createElement('strong');
+        strong.textContent = tile.label;
+        var sep = document.createTextNode(' — ' + tile.clarifier);
+        infoStripEl.appendChild(strong);
+        infoStripEl.appendChild(sep);
+      }
+
+      function moveTile(tileId, targetZone, beforeTileId) {
+        if (!getTile(tileId) || !state.zones[targetZone]) return;
+        var allZoneKeys = Object.keys(state.zones);
+        for (var i = 0; i < allZoneKeys.length; i++) {
+          var key = allZoneKeys[i];
+          var idx = state.zones[key].indexOf(tileId);
+          if (idx !== -1) {
+            state.zones[key].splice(idx, 1);
+          }
+        }
+        var dest = state.zones[targetZone];
+        if (beforeTileId && beforeTileId !== tileId) {
+          var insertIdx = dest.indexOf(beforeTileId);
+          if (insertIdx !== -1) {
+            dest.splice(insertIdx, 0, tileId);
+          } else {
+            dest.push(tileId);
+          }
+        } else {
+          dest.push(tileId);
+        }
+        state.selectedId = null;
+        render();
+      }
+
+      function removeCustomTile(tileId) {
+        var allZoneKeys = Object.keys(state.zones);
+        for (var i = 0; i < allZoneKeys.length; i++) {
+          var arr = state.zones[allZoneKeys[i]];
+          var idx = arr.indexOf(tileId);
+          if (idx !== -1) arr.splice(idx, 1);
+        }
+        state.customTiles = state.customTiles.filter(function (t) { return t.id !== tileId; });
+        if (state.selectedId === tileId) state.selectedId = null;
+        render();
+      }
+
+      function createTileElement(tile) {
+        var el = document.createElement('div');
+        el.className = 'tile';
+        if (state.selectedId === tile.id) el.classList.add('is-selected');
+        el.setAttribute('draggable', 'true');
+        el.setAttribute('tabindex', '0');
+        el.setAttribute('role', 'button');
+        el.setAttribute('aria-pressed', state.selectedId === tile.id ? 'true' : 'false');
+        el.dataset.tileId = tile.id;
+
+        var iconWrap = document.createElement('span');
+        iconWrap.className = 'tile-icon';
+        iconWrap.setAttribute('aria-hidden', 'true');
+        // Static trusted SVG from ICONS registry only (never user input)
+        iconWrap.innerHTML = buildSvgString(tile.icon);
+
+        var nameSpan = document.createElement('span');
+        nameSpan.className = 'tile-name';
+        nameSpan.textContent = tile.label;
+
+        el.appendChild(iconWrap);
+        el.appendChild(nameSpan);
+
+        if (tile.isCustom) {
+          var rmBtn = document.createElement('button');
+          rmBtn.type = 'button';
+          rmBtn.className = 'tile-remove';
+          rmBtn.setAttribute('aria-label', 'Remove ' + tile.label);
+          rmBtn.textContent = '×';
+          rmBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            removeCustomTile(tile.id);
+          });
+          el.appendChild(rmBtn);
+        }
+
+        el.addEventListener('mouseenter', function () {
+          showInfo(tile.id);
+        });
+        el.addEventListener('mouseleave', function () {
+          showInfo(state.selectedId);
+        });
+        el.addEventListener('focus', function () {
+          showInfo(tile.id);
+        });
+
+        el.addEventListener('click', function (e) {
+          e.stopPropagation();
+          if (state.selectedId === tile.id) {
+            state.selectedId = null;
+          } else {
+            state.selectedId = tile.id;
+          }
+          render();
+        });
+
+        el.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            e.stopPropagation();
+            state.selectedId = state.selectedId === tile.id ? null : tile.id;
+            render();
+          }
+        });
+
+        el.addEventListener('dragstart', function (e) {
+          state.draggingId = tile.id;
+          state.selectedId = tile.id;
+          el.classList.add('is-dragging');
+          if (e.dataTransfer) {
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', tile.id);
+          }
+        });
+
+        el.addEventListener('dragend', function () {
+          state.draggingId = null;
+          el.classList.remove('is-dragging');
+          clearDropHighlights();
+        });
+
+        el.addEventListener('dragover', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var zoneEl = el.closest('[data-zone]');
+          if (zoneEl) {
+            clearDropHighlights();
+            var row = zoneEl.closest('.tier-row');
+            if (row) row.classList.add('is-drop-target');
+            else zoneEl.classList.add('is-drop-target');
+          }
+        });
+
+        el.addEventListener('drop', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          clearDropHighlights();
+          var draggedId = state.draggingId || (e.dataTransfer ? e.dataTransfer.getData('text/plain') : '');
+          var zoneEl = el.closest('[data-zone]');
+          if (draggedId && zoneEl) {
+            moveTile(draggedId, zoneEl.dataset.zone, tile.id);
+          }
+        });
+
+        return el;
+      }
+
+      function clearDropHighlights() {
+        var targets = document.querySelectorAll('.is-drop-target');
+        for (var i = 0; i < targets.length; i++) {
+          targets[i].classList.remove('is-drop-target');
+        }
+      }
+
+      function attachDropZone(zoneEl, zoneId) {
+        zoneEl.addEventListener('dragover', function (e) {
+          e.preventDefault();
+          clearDropHighlights();
+          var row = zoneEl.closest('.tier-row');
+          if (row) row.classList.add('is-drop-target');
+          else zoneEl.classList.add('is-drop-target');
+        });
+
+        zoneEl.addEventListener('dragleave', function (e) {
+          if (!zoneEl.contains(e.relatedTarget)) {
+            var row = zoneEl.closest('.tier-row');
+            if (row) row.classList.remove('is-drop-target');
+            else zoneEl.classList.remove('is-drop-target');
+          }
+        });
+
+        zoneEl.addEventListener('drop', function (e) {
+          e.preventDefault();
+          clearDropHighlights();
+          var draggedId = state.draggingId || (e.dataTransfer ? e.dataTransfer.getData('text/plain') : '');
+          if (draggedId) {
+            moveTile(draggedId, zoneId, null);
+          }
+        });
+
+        zoneEl.addEventListener('click', function () {
+          if (state.selectedId) {
+            moveTile(state.selectedId, zoneId, null);
+          }
+        });
+      }
+
+      function render() {
+        var totalTiles = BUILTIN_TILES.length + state.customTiles.length;
+        var rankedCount = totalTiles - state.zones.unranked.length;
+        rankedCountEl.textContent = rankedCount + ' / ' + totalTiles + ' ranked';
+
+        boardEl.classList.toggle('has-selection', Boolean(state.selectedId));
+        boardEl.textContent = '';
+
+        TIERS.forEach(function (tier) {
+          var row = document.createElement('div');
+          row.className = 'tier-row';
+
+          var rail = document.createElement('div');
+          rail.className = 'tier-rail';
+          rail.style.backgroundColor = tier.color;
+          rail.title = tier.meaning;
+          rail.setAttribute('aria-label', 'Tier ' + tier.id + ': ' + tier.label + ' — ' + tier.meaning);
+
+          var letter = document.createElement('div');
+          letter.className = 'tier-letter';
+          letter.textContent = tier.id;
+
+          var label = document.createElement('div');
+          label.className = 'tier-label';
+          label.textContent = tier.label;
+
+          rail.appendChild(letter);
+          rail.appendChild(label);
+
+          rail.addEventListener('click', function () {
+            if (state.selectedId) {
+              moveTile(state.selectedId, tier.id, null);
+            }
+          });
+
+          var bay = document.createElement('div');
+          bay.className = 'tier-bay';
+          bay.dataset.zone = tier.id;
+          attachDropZone(bay, tier.id);
+
+          var ids = state.zones[tier.id];
+          if (ids.length === 0) {
+            var hint = document.createElement('span');
+            hint.className = 'tier-empty-hint';
+            hint.textContent = tier.meaning;
+            bay.appendChild(hint);
+          } else {
+            ids.forEach(function (id) {
+              var tile = getTile(id);
+              if (tile) bay.appendChild(createTileElement(tile));
+            });
+          }
+
+          row.appendChild(rail);
+          row.appendChild(bay);
+          boardEl.appendChild(row);
+        });
+
+        trayBayEl.textContent = '';
+        if (state.zones.unranked.length === 0) {
+          var empty = document.createElement('p');
+          empty.className = 'tray-empty';
+          empty.textContent = 'All applications ranked. Add your own above or save your PNG for X.';
+          trayBayEl.appendChild(empty);
+        } else {
+          state.zones.unranked.forEach(function (id) {
+            var tile = getTile(id);
+            if (tile) trayBayEl.appendChild(createTileElement(tile));
+          });
+        }
+
+        showInfo(state.selectedId);
+      }
+
+      attachDropZone(trayBayEl, 'unranked');
+
+      // Custom tile form
+      customFormEl.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var raw = customInputEl.value.trim().slice(0, 24);
+        if (!raw) return;
+        if (state.customTiles.length >= MAX_CUSTOM_TILES) {
+          setStatus('Limit of ' + MAX_CUSTOM_TILES + ' custom tiles reached.');
+          return;
+        }
+        var nextIndex = 0;
+        var existingIds = Object.create(null);
+        state.customTiles.forEach(function (t) { existingIds[t.id] = true; });
+        while (existingIds['c' + nextIndex]) nextIndex++;
+
+        var newTile = {
+          id: 'c' + nextIndex,
+          label: raw,
+          clarifier: 'Custom AI application added to the board',
+          icon: 'custom',
+          isCustom: true
+        };
+        state.customTiles.push(newTile);
+        state.zones.unranked.unshift(newTile.id);
+        state.selectedId = newTile.id;
+        customInputEl.value = '';
+        render();
+      });
+
+      // Keyboard shortcuts (ignored inside inputs)
+      document.addEventListener('keydown', function (e) {
+        var active = document.activeElement;
+        if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.isContentEditable)) {
+          return;
+        }
+        if (!state.selectedId) return;
+        var key = e.key.toUpperCase();
+        if (key === 'S' || key === 'A' || key === 'B' || key === 'C' || key === 'D' || key === 'F') {
+          e.preventDefault();
+          moveTile(state.selectedId, key, null);
+        } else if (e.key === 'Backspace' || e.key === 'Delete' || key === 'U') {
+          e.preventDefault();
+          moveTile(state.selectedId, 'unranked', null);
+        } else if (e.key === 'Escape') {
+          state.selectedId = null;
+          render();
+        }
+      });
+
+      // Copy board link
+      copyLinkBtn.addEventListener('click', function () {
+        var newHash = encodeHash();
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', newHash);
+        } else {
+          window.location.hash = newHash;
+        }
+        var url = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () {
+            setStatus('Board link copied.');
+          }, function () {
+            fallbackCopy(url);
+          });
+        } else {
+          fallbackCopy(url);
+        }
+      });
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          setStatus('Board link copied.');
+        } catch (e) {
+          setStatus('Link updated in address bar.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // Reset
+      resetBtn.addEventListener('click', function () {
+        resetToDefault();
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        } else {
+          window.location.hash = '';
+        }
+        render();
+        setStatus('Board reset.');
+      });
+
+      // Canvas PNG Exporter
+      function wrapCanvasText(ctx, text, maxWidth) {
+        var words = text.split(/\s+/);
+        var lines = [];
+        var current = '';
+        for (var i = 0; i < words.length; i++) {
+          var word = words[i];
+          var test = current ? current + ' ' + word : word;
+          if (ctx.measureText(test).width <= maxWidth) {
+            current = test;
+          } else {
+            if (current) lines.push(current);
+            // If a single long word exceeds maxWidth, keep it on its own line cleanly
+            current = word;
+          }
+        }
+        if (current) lines.push(current);
+        return lines;
+      }
+
+      function loadIconImage(iconKey) {
+        return new Promise(function (resolve) {
+          var svg = buildSvgString(iconKey);
+          var dataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+          var img = new Image();
+          img.onload = function () { resolve(img); };
+          img.onerror = function () { resolve(null); };
+          img.src = dataUrl;
+        });
+      }
+
+      savePngBtn.addEventListener('click', async function () {
+        var totalTiles = BUILTIN_TILES.length + state.customTiles.length;
+        var rankedCount = totalTiles - state.zones.unranked.length;
+        if (rankedCount === 0) {
+          setStatus('Rank at least one tile before saving your PNG.');
+          return;
+        }
+
+        savePngBtn.disabled = true;
+        setStatus('Rendering PNG…');
+
+        try {
+          if (document.fonts && document.fonts.ready) {
+            await document.fonts.ready;
+          }
+
+          var allMap = getAllTilesMap();
+          var neededIconKeys = Object.create(null);
+          TIERS.forEach(function (tier) {
+            state.zones[tier.id].forEach(function (id) {
+              var t = allMap[id];
+              if (t) neededIconKeys[t.icon] = true;
+            });
+          });
+
+          var iconImages = Object.create(null);
+          var keys = Object.keys(neededIconKeys);
+          await Promise.all(keys.map(function (k) {
+            return loadIconImage(k).then(function (img) {
+              iconImages[k] = img;
+            });
+          }));
+
+          var W = 1200;
+          var SCALE = 2;
+          var PAD_X = 48;
+          var HEADER_H = 148;
+          var FOOTER_H = 68;
+          var RAIL_W = 204;
+          var BAY_W = W - PAD_X * 2 - RAIL_W;
+          var BAY_PAD = 12;
+          var COLS = 7;
+          var GAP = 10;
+          var TILE_W = Math.floor((BAY_W - BAY_PAD * 2 - GAP * (COLS - 1)) / COLS); // 116px
+          var TILE_H = 84;
+          var EMPTY_ROW_H = 96;
+
+          var rowHeights = TIERS.map(function (tier) {
+            var count = state.zones[tier.id].length;
+            if (count === 0) return EMPTY_ROW_H;
+            var rows = Math.ceil(count / COLS);
+            return BAY_PAD * 2 + rows * TILE_H + (rows - 1) * GAP;
+          });
+
+          var boardH = rowHeights.reduce(function (sum, h) { return sum + h; }, 0);
+          var H = HEADER_H + boardH + FOOTER_H + 24;
+
+          var canvas = document.createElement('canvas');
+          canvas.width = W * SCALE;
+          canvas.height = H * SCALE;
+          var ctx = canvas.getContext('2d');
+          ctx.scale(SCALE, SCALE);
+
+          // Background + 6px top bar
+          ctx.fillStyle = '#FBF9F5';
+          ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = '#1C1A17';
+          ctx.fillRect(0, 0, W, 6);
+
+          // Header
+          ctx.textBaseline = 'top';
+          ctx.fillStyle = '#9A3B1E';
+          ctx.font = '600 13px Inter, system-ui, sans-serif';
+          ctx.fillText('PRINCEPS', PAD_X, 34);
+
+          ctx.fillStyle = '#1C1A17';
+          ctx.font = '600 36px Newsreader, Georgia, serif';
+          ctx.fillText('The AI Agency Tier List', PAD_X, 56);
+
+          ctx.fillStyle = '#5C574F';
+          ctx.font = '400 17px Inter, system-ui, sans-serif';
+          ctx.fillText('Does it expand what humans can do, or does it do it for them?', PAD_X, 102);
+
+          // Board outer border
+          var boardX = PAD_X;
+          var boardY = HEADER_H;
+          var boardW = W - PAD_X * 2;
+          ctx.strokeStyle = '#E2DBCF';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(boardX + 0.5, boardY + 0.5, boardW - 1, boardH - 1);
+
+          var curY = boardY;
+          TIERS.forEach(function (tier, idx) {
+            var rh = rowHeights[idx];
+
+            // Left rail
+            ctx.fillStyle = tier.color;
+            ctx.fillRect(boardX, curY, RAIL_W, rh);
+
+            // Right bay
+            ctx.fillStyle = '#F3EEE5';
+            ctx.fillRect(boardX + RAIL_W, curY, BAY_W, rh);
+
+            // Row divider
+            if (idx < TIERS.length - 1) {
+              ctx.fillStyle = '#E2DBCF';
+              ctx.fillRect(boardX, curY + rh - 1, boardW, 1);
+            }
+
+            // Rail text
+            ctx.fillStyle = '#FBF9F5';
+            ctx.font = '600 30px Newsreader, Georgia, serif';
+            var labelFont = '500 13.5px Inter, system-ui, sans-serif';
+            ctx.font = labelFont;
+            var labelLines = wrapCanvasText(ctx, tier.label, RAIL_W - 32);
+            var textBlockH = 34 + labelLines.length * 17;
+            var textStartY = curY + Math.max(14, (rh - textBlockH) / 2);
+
+            ctx.font = '600 30px Newsreader, Georgia, serif';
+            ctx.fillText(tier.id, boardX + 18, textStartY);
+
+            ctx.font = labelFont;
+            labelLines.forEach(function (line, lIdx) {
+              ctx.fillText(line, boardX + 18, textStartY + 34 + lIdx * 17);
+            });
+
+            // Tiles
+            var tileIds = state.zones[tier.id];
+            tileIds.forEach(function (id, tIdx) {
+              var tile = allMap[id];
+              if (!tile) return;
+              var col = tIdx % COLS;
+              var rowNum = Math.floor(tIdx / COLS);
+              var tx = boardX + RAIL_W + BAY_PAD + col * (TILE_W + GAP);
+              var ty = curY + BAY_PAD + rowNum * (TILE_H + GAP);
+
+              ctx.fillStyle = '#FBF9F5';
+              ctx.fillRect(tx, ty, TILE_W, TILE_H);
+              ctx.strokeStyle = '#D8D0C3';
+              ctx.lineWidth = 1;
+              ctx.strokeRect(tx + 0.5, ty + 0.5, TILE_W - 1, TILE_H - 1);
+
+              var img = iconImages[tile.icon];
+              if (img) {
+                ctx.drawImage(img, tx + (TILE_W - 24) / 2, ty + 12, 24, 24);
+              }
+
+              ctx.fillStyle = '#1C1A17';
+              ctx.font = '600 11.5px Inter, system-ui, sans-serif';
+              ctx.textAlign = 'center';
+              var tileLines = wrapCanvasText(ctx, tile.label, TILE_W - 12).slice(0, 2);
+              var lineH = 14;
+              var labelY = tileLines.length === 1 ? ty + 48 : ty + 43;
+              tileLines.forEach(function (ln, li) {
+                ctx.fillText(ln, tx + TILE_W / 2, labelY + li * lineH);
+              });
+              ctx.textAlign = 'left';
+            });
+
+            curY += rh;
+          });
+
+          // Footer rule & watermark
+          var footerY = boardY + boardH + 20;
+          ctx.fillStyle = '#E2DBCF';
+          ctx.fillRect(PAD_X, footerY, boardW, 1);
+
+          ctx.fillStyle = '#5C574F';
+          ctx.font = '400 14px Inter, system-ui, sans-serif';
+          ctx.fillText('does this expand what humans can do, or does it do it for them?', PAD_X, footerY + 18);
+
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#1C1A17';
+          ctx.font = '600 14px Inter, system-ui, sans-serif';
+          ctx.fillText('princeps · dinoilievski.com/ai-tiers', W - PAD_X, footerY + 18);
+          ctx.textAlign = 'left';
+
+          // Download
+          if (canvas.toBlob) {
+            canvas.toBlob(function (blob) {
+              if (!blob) {
+                triggerDataUrlDownload(canvas);
+                return;
+              }
+              var blobUrl = URL.createObjectURL(blob);
+              var a = document.createElement('a');
+              a.href = blobUrl;
+              a.download = 'ai-agency-tier-list.png';
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 2000);
+              setStatus('Saved ai-agency-tier-list.png.');
+            }, 'image/png');
+          } else {
+            triggerDataUrlDownload(canvas);
+          }
+        } catch (err) {
+          setStatus('Could not export PNG.');
+        } finally {
+          savePngBtn.disabled = false;
+        }
+      });
+
+      function triggerDataUrlDownload(canvas) {
+        var url = canvas.toDataURL('image/png');
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'ai-agency-tier-list.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setStatus('Saved ai-agency-tier-list.png.');
+      }
+
+      // Init
+      if (!parseHash(window.location.hash)) {
+        resetToDefault();
+      }
+      render();
+
+      window.addEventListener('hashchange', function () {
+        if (parseHash(window.location.hash)) {
+          render();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
