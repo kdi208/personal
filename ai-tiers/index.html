@@ -4,34 +4,38 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The AI Agency Tier List — Princeps · Dino Ilievski</title>
-  <meta name="description" content="Does it expand what humans can do, or does it do it for them? Rank 20 real applications of AI — from frontier tools to grain doles — and export your board.">
+  <meta name="description" content="Half of tech is quietly building a hammock. Show where you draw the line across 20 real applications of AI — then share the receipt.">
   <meta name="author" content="Dino Ilievski">
   <link rel="canonical" href="https://dinoilievski.com/ai-tiers/">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <meta property="og:title" content="The AI Agency Tier List — Princeps">
-  <meta property="og:description" content="Does it expand what humans can do, or does it do it for them? Rank 20 real applications of AI — from frontier tools to grain doles — and export your board.">
+  <meta property="og:description" content="Half of tech is quietly building a hammock. Show where you draw the line across 20 real applications of AI — then share the receipt.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://dinoilievski.com/ai-tiers/">
   <meta property="og:image" content="https://dinoilievski.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="The AI Agency Tier List — Princeps">
-  <meta name="twitter:description" content="Does it expand what humans can do, or does it do it for them? Rank 20 real applications of AI — from frontier tools to grain doles — and export your board.">
+  <meta name="twitter:description" content="Half of tech is quietly building a hammock. Show where you draw the line across 20 real applications of AI — then share the receipt.">
   <meta name="twitter:image" content="https://dinoilievski.com/og.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #FBF9F5;
-      --bg-deep: #F3EEE5;
-      --ink: #1C1A17;
-      --ink-soft: #5C574F;
-      --rule: #E2DBCF;
-      --tile-border: #D8D0C3;
-      --accent: #9A3B1E;
+      --bg: #0D0C0A;
+      --surface: #151411;
+      --surface-2: #1E1C18;
+      --ink: #F3EFE6;
+      --ink-soft: #9F988C;
+      --ink-dim: #6B655B;
+      --rule: rgba(243, 239, 230, 0.12);
+      --tile-border: rgba(243, 239, 230, 0.13);
+      --accent: #C83E1D;
+      --accent-bright: #E05330;
       --measure: 60rem;
       --serif: Newsreader, Georgia, serif;
       --sans: Inter, system-ui, -apple-system, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     * {
@@ -42,6 +46,7 @@
 
     html {
       background: var(--bg);
+      color-scheme: dark;
       overflow-x: clip;
       scroll-behavior: smooth;
       -webkit-text-size-adjust: 100%;
@@ -53,6 +58,7 @@
     }
 
     body {
+      position: relative;
       min-height: 100vh;
       background: var(--bg);
       color: var(--ink);
@@ -63,6 +69,17 @@
       -webkit-font-smoothing: antialiased;
       padding-left: env(safe-area-inset-left);
       padding-right: env(safe-area-inset-right);
+    }
+
+    /* 35mm film grain overlay */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     a {
@@ -91,7 +108,7 @@
 
     /* Header */
     .site-header {
-      border-top: 6px solid var(--ink);
+      border-top: 3px solid var(--accent);
     }
 
     .header-inner {
@@ -109,6 +126,7 @@
       font-weight: 500;
       letter-spacing: -0.02em;
       text-decoration: none;
+      color: var(--ink);
     }
 
     .nav {
@@ -120,7 +138,7 @@
 
     .nav a {
       display: inline-block;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--ink-soft);
       text-decoration: none;
       padding-block: 0.35rem;
@@ -138,9 +156,10 @@
     }
 
     .kicker {
-      font-size: 0.8rem;
+      font-family: var(--mono);
+      font-size: 0.74rem;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--accent);
       margin-bottom: 0.5rem;
@@ -148,15 +167,16 @@
 
     h1 {
       font-family: var(--serif);
-      font-size: clamp(2rem, 4.5vw, 2.85rem);
+      font-size: clamp(2.1rem, 4.8vw, 3rem);
       font-weight: 500;
-      line-height: 1.1;
+      line-height: 1.08;
       letter-spacing: -0.025em;
       margin-bottom: 0.75rem;
+      color: var(--ink);
     }
 
     .lead {
-      max-width: 44rem;
+      max-width: 42rem;
       font-size: 1.02rem;
       color: var(--ink-soft);
       line-height: 1.55;
@@ -175,20 +195,39 @@
     .toolbar-left {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.65rem 0.85rem;
       flex-wrap: wrap;
     }
 
     .ranked-count {
-      font-size: 0.85rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
       font-weight: 500;
       color: var(--ink-soft);
       font-variant-numeric: tabular-nums;
     }
 
+    .verdict-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.18rem 0.58rem;
+      border: 1px solid var(--accent);
+      background: rgba(200, 62, 29, 0.12);
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--accent-bright);
+    }
+
+    .verdict-pill[hidden] {
+      display: none;
+    }
+
     .status-msg {
-      font-size: 0.85rem;
-      color: var(--accent);
+      font-size: 0.84rem;
+      color: var(--accent-bright);
       font-weight: 500;
       min-height: 1.25em;
     }
@@ -203,52 +242,52 @@
     .btn {
       appearance: none;
       border: 1px solid var(--tile-border);
-      background: var(--bg);
+      background: var(--surface);
       color: var(--ink);
       font-family: var(--sans);
       font-size: 0.85rem;
       font-weight: 500;
-      padding: 0.5rem 0.9rem;
-      border-radius: 3px;
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
       cursor: pointer;
       line-height: 1.2;
       transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
     }
 
     .btn:hover {
-      border-color: var(--ink);
-      background: var(--bg-deep);
+      border-color: var(--ink-soft);
+      background: var(--surface-2);
     }
 
     .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: var(--ink);
+      border-color: var(--ink);
       color: var(--bg);
       font-weight: 600;
     }
 
     .btn-primary:hover {
-      background: #7F2F17;
-      border-color: #7F2F17;
+      background: #FFFFFF;
+      border-color: #FFFFFF;
       color: var(--bg);
     }
 
     .btn:disabled {
-      opacity: 0.6;
+      opacity: 0.55;
       cursor: wait;
     }
 
     /* Tier Board */
     .board {
       border: 1px solid var(--rule);
-      border-radius: 4px;
+      border-radius: 6px;
       overflow: hidden;
-      background: var(--bg-deep);
+      background: var(--surface);
     }
 
     .tier-row {
       display: grid;
-      grid-template-columns: 184px 1fr;
+      grid-template-columns: 188px 1fr;
       min-height: 92px;
       border-bottom: 1px solid var(--rule);
       transition: background-color 0.12s ease;
@@ -259,13 +298,19 @@
     }
 
     .tier-rail {
+      position: relative;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 0.75rem 0.9rem;
-      color: var(--bg);
+      padding: 0.75rem 0.95rem;
+      color: var(--ink);
       user-select: none;
       cursor: pointer;
+      border-right: 1px solid var(--rule);
+    }
+
+    .tier-rail.is-f-tier {
+      border-left: 3px solid var(--accent);
     }
 
     .tier-letter {
@@ -281,7 +326,7 @@
       font-size: 0.78rem;
       font-weight: 500;
       line-height: 1.25;
-      opacity: 0.95;
+      opacity: 0.94;
     }
 
     .tier-bay {
@@ -291,7 +336,7 @@
       align-content: flex-start;
       gap: 0.5rem;
       padding: 0.65rem;
-      background: var(--bg-deep);
+      background: var(--surface);
       min-height: 92px;
       cursor: pointer;
       transition: background-color 0.12s ease, box-shadow 0.12s ease;
@@ -299,17 +344,17 @@
 
     .tier-row.is-drop-target .tier-bay,
     .tray-bay.is-drop-target {
-      background: #EAE2D3;
+      background: #23201B;
       box-shadow: inset 0 0 0 2px var(--accent);
     }
 
     .board.has-selection .tier-bay:hover {
-      background: #ECE4D6;
+      background: #1C1A16;
     }
 
     .tier-empty-hint {
       font-size: 0.78rem;
-      color: #8C8478;
+      color: var(--ink-dim);
       align-self: center;
       padding-left: 0.35rem;
       pointer-events: none;
@@ -323,7 +368,7 @@
       min-height: 3.1rem;
       margin: 0.85rem 0;
       padding: 0.6rem 0.9rem;
-      background: var(--bg-deep);
+      background: var(--surface);
       border: 1px solid var(--rule);
       border-radius: 4px;
       font-size: 0.88rem;
@@ -344,23 +389,24 @@
       align-items: center;
       justify-content: center;
       gap: 0.35rem;
-      width: 106px;
+      width: 108px;
       min-height: 76px;
       padding: 0.55rem 0.4rem;
-      background: var(--bg);
+      background: var(--surface-2);
       border: 1px solid var(--tile-border);
-      border-radius: 3px;
+      border-radius: 5px;
       color: var(--ink);
       text-align: center;
       cursor: grab;
       user-select: none;
       -webkit-user-select: none;
       touch-action: manipulation;
-      transition: border-color 0.12s ease, transform 0.1s ease, box-shadow 0.12s ease;
+      transition: border-color 0.12s ease, background-color 0.12s ease, box-shadow 0.12s ease;
     }
 
     .tile:hover {
-      border-color: var(--ink);
+      border-color: rgba(243, 239, 230, 0.38);
+      background: #25221D;
     }
 
     .tile.is-dragging {
@@ -370,7 +416,7 @@
 
     .tile.is-selected {
       border: 2px solid var(--accent);
-      box-shadow: 0 2px 8px rgba(154, 59, 30, 0.16);
+      box-shadow: 0 2px 12px rgba(200, 62, 29, 0.25);
     }
 
     .tile-icon {
@@ -390,7 +436,7 @@
     }
 
     .tile-name {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 600;
       line-height: 1.2;
       letter-spacing: -0.01em;
@@ -419,8 +465,8 @@
     }
 
     .tile-remove:hover {
-      color: var(--accent);
-      background: var(--bg-deep);
+      color: var(--accent-bright);
+      background: rgba(243, 239, 230, 0.08);
     }
 
     /* Unranked Tray */
@@ -442,27 +488,28 @@
       font-size: 1.15rem;
       font-weight: 500;
       letter-spacing: -0.01em;
+      color: var(--ink);
     }
 
     .custom-form {
       display: flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.45rem;
     }
 
     .custom-input {
       width: 210px;
-      padding: 0.42rem 0.65rem;
+      padding: 0.45rem 0.75rem;
       font-family: var(--sans);
       font-size: 0.84rem;
       color: var(--ink);
-      background: var(--bg);
+      background: var(--surface);
       border: 1px solid var(--tile-border);
-      border-radius: 3px;
+      border-radius: 999px;
     }
 
     .custom-input::placeholder {
-      color: #8C8478;
+      color: var(--ink-dim);
     }
 
     .tray-bay {
@@ -472,9 +519,9 @@
       gap: 0.55rem;
       min-height: 104px;
       padding: 0.75rem;
-      background: var(--bg-deep);
+      background: var(--surface);
       border: 1px solid var(--rule);
-      border-radius: 4px;
+      border-radius: 6px;
       transition: background-color 0.12s ease, box-shadow 0.12s ease;
     }
 
@@ -539,7 +586,7 @@
       align-items: center;
       justify-content: center;
       padding: 1.5rem;
-      background: rgba(14, 13, 11, 0.84);
+      background: rgba(8, 7, 6, 0.88);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       animation: lightboxFade 180ms ease;
@@ -558,9 +605,9 @@
       width: 36px;
       height: 36px;
       border-radius: 999px;
-      background: rgba(251, 249, 245, 0.08);
-      border: 1px solid rgba(251, 249, 245, 0.14);
-      color: rgba(251, 249, 245, 0.82);
+      background: rgba(243, 239, 230, 0.08);
+      border: 1px solid rgba(243, 239, 230, 0.16);
+      color: rgba(243, 239, 230, 0.85);
       font-size: 1.25rem;
       line-height: 1;
       cursor: pointer;
@@ -571,9 +618,9 @@
     }
 
     .share-close:hover {
-      background: rgba(251, 249, 245, 0.16);
-      border-color: rgba(251, 249, 245, 0.28);
-      color: #FBF9F5;
+      background: rgba(243, 239, 230, 0.16);
+      border-color: rgba(243, 239, 230, 0.32);
+      color: #F3EFE6;
     }
 
     .share-stage {
@@ -593,8 +640,8 @@
       max-height: 68vh;
       height: auto;
       border-radius: 10px;
-      border: 1px solid rgba(251, 249, 245, 0.12);
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(243, 239, 230, 0.14);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
     }
 
     .share-dock {
@@ -604,10 +651,10 @@
       justify-content: center;
       gap: 4px;
       padding: 5px;
-      background: rgba(28, 26, 23, 0.9);
-      border: 1px solid rgba(251, 249, 245, 0.14);
+      background: rgba(24, 22, 19, 0.92);
+      border: 1px solid rgba(243, 239, 230, 0.15);
       border-radius: 999px;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
     }
 
     .share-dock [hidden] {
@@ -618,7 +665,7 @@
       appearance: none;
       border: none;
       background: transparent;
-      color: rgba(251, 249, 245, 0.88);
+      color: rgba(243, 239, 230, 0.88);
       font-family: var(--sans);
       font-size: 0.84rem;
       font-weight: 500;
@@ -642,24 +689,24 @@
     }
 
     .dock-pill:hover {
-      background: rgba(251, 249, 245, 0.11);
-      color: #FBF9F5;
+      background: rgba(243, 239, 230, 0.11);
+      color: #F3EFE6;
     }
 
     .dock-pill-primary {
-      background: #FBF9F5;
-      color: #1C1A17;
+      background: #F3EFE6;
+      color: #0D0C0A;
       font-weight: 600;
     }
 
     .dock-pill-primary:hover {
       background: #FFFFFF;
-      color: #1C1A17;
+      color: #0D0C0A;
     }
 
     .share-whisper {
       font-size: 0.8rem;
-      color: rgba(251, 249, 245, 0.65);
+      color: rgba(243, 239, 230, 0.65);
       letter-spacing: 0.01em;
       min-height: 1.25em;
       text-align: center;
@@ -738,36 +785,6 @@
       }
     }
   </style>
-  <div class="modal-backdrop" id="share-modal" hidden>
-    <button type="button" class="share-close" id="share-close-btn" aria-label="Close share view">&times;</button>
-    <div class="share-stage" id="share-stage" role="dialog" aria-modal="true" aria-label="Share your board">
-      <img class="share-preview" id="share-preview" alt="Your AI Agency Tier List">
-      <div class="share-dock">
-        <button type="button" class="dock-pill dock-pill-primary" id="modal-copy-img-btn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          <span>Copy image</span>
-        </button>
-        <a class="dock-pill" id="modal-x-link" href="https://x.com/intent/tweet" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16"/><path d="M20 4L4 20"/></svg>
-          <span>Post</span>
-        </a>
-        <button type="button" class="dock-pill" id="modal-download-btn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><polyline points="7 11 12 16 17 11"/><path d="M4 20h16"/></svg>
-          <span>Save</span>
-        </button>
-        <button type="button" class="dock-pill" id="modal-copy-link-btn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-          <span>Link</span>
-        </button>
-        <button type="button" class="dock-pill" id="modal-native-share-btn" hidden>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><polyline points="7 8 12 3 17 8"/><path d="M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
-          <span>Share</span>
-        </button>
-      </div>
-      <p class="share-whisper" id="modal-status" role="status" aria-live="polite">esc to close</p>
-    </div>
-  </div>
-
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -785,14 +802,15 @@
 
   <main class="wrap">
     <section class="masthead">
-      <p class="kicker">Princeps · Interactive</p>
+      <p class="kicker">Princeps // Provocation 01</p>
       <h1>The AI Agency Tier List</h1>
-      <p class="lead">Does it expand what humans can do, or does it do it for them? Rank 20 real applications of AI — from frontier tools to grain doles — and export your board.</p>
+      <p class="lead">Half of tech is quietly building a hammock. Show where you draw the line — then share the receipt.</p>
     </section>
 
     <div class="toolbar">
       <div class="toolbar-left">
         <span class="ranked-count" id="ranked-count">0 / 20 ranked</span>
+        <span class="verdict-pill" id="verdict-pill" hidden></span>
         <span class="status-msg" id="status-msg" role="status" aria-live="polite"></span>
       </div>
       <div class="toolbar-actions">
@@ -875,39 +893,39 @@
       var TIERS = [
         {
           id: 'S',
-          label: 'Expands the frontier',
-          meaning: 'Longer lives, new habitats, more humans, harder fights',
-          color: '#9A3B1E'
+          label: 'Harder fights',
+          meaning: 'Good AI pushes us into harder struggles — longer lives, new frontiers, more humans',
+          color: '#C83E1D'
         },
         {
           id: 'A',
-          label: 'Hands you the stick',
-          meaning: 'Amplifies human skill, judgment, and mastery',
-          color: '#2F5241'
+          label: 'Keep the stick',
+          meaning: 'The computer gets you there; a human still flies the landing',
+          color: '#2A6F4E'
         },
         {
           id: 'B',
-          label: 'Ends drudgery',
-          meaning: 'Removes degrading struggle — useful, not sacred',
-          color: '#3B5266'
+          label: 'Kills drudgery',
+          meaning: 'Removes degrading toil — useful, never sacred',
+          color: '#375A7F'
         },
         {
           id: 'C',
           label: 'Coasting',
-          meaning: 'Convenient, slightly numbing, easy to drift',
-          color: '#8C6B32'
+          meaning: 'Convenient, numbing, easy to drift into',
+          color: '#9A762A'
         },
         {
           id: 'D',
-          label: 'AI take the wheel',
-          meaning: 'Quietly atrophies human skill (Air France 447)',
-          color: '#6E473B'
+          label: 'Forgot how to fly',
+          meaning: 'Autopilot switches off in a storm and nobody remembers manual control',
+          color: '#7A3E2D'
         },
         {
           id: 'F',
           label: 'Grain dole',
-          meaning: 'Pure bread and circuses',
-          color: '#1C1A17'
+          meaning: 'Pure bread and circuses — a fed crowd that stopped mattering',
+          color: '#23201C'
         }
       ];
 
@@ -917,45 +935,45 @@
         atom: '<circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(-30 12 12)"/>',
         cell: '<circle cx="9.5" cy="12" r="5.5"/><circle cx="14.5" cy="12" r="5.5"/><circle cx="8.5" cy="12" r="1.4"/><circle cx="15.5" cy="12" r="1.4"/>',
         wave: '<path d="M3 12h3l2-6 3 12 3-9 2 5 2-2h3"/>',
-        compass: '<circle cx="12" cy="5" r="1.8"/><path d="M11 7L6.5 19"/><path d="M13 7l4.5 12"/><path d="M6.5 14.5a9 9 0 0 0 11 0"/>',
-        cube: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/><path d="M12 12L4 7.5"/>',
         code: '<polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/><line x1="13.5" y1="5.5" x2="10.5" y2="18.5"/>',
-        merge: '<circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 8v8"/><path d="M8 6c4 0 5 6 8 6"/><path d="M8 18c4 0 5-6 8-6"/>',
         book: '<path d="M2 6.5C5 5.5 9 6 12 8c3-2 7-2.5 10-1.5V18c-3-1-7-.5-10 1.5-3-2-7-2.5-10-1.5V6.5z"/><line x1="12" y1="8" x2="12" y2="19.5"/><path d="M16 3.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/>',
-        page: '<path d="M6 3h9l4 4v14H6V3z"/><polyline points="15 3 15 7 19 7"/><line x1="9" y1="11" x2="16" y2="11"/><line x1="9" y1="14.5" x2="16" y2="14.5"/><line x1="9" y1="18" x2="13" y2="18"/>',
+        target: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/>',
         wheel: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><line x1="12" y1="3.5" x2="12" y2="9.8"/><line x1="4.5" y1="15.5" x2="10" y2="12.8"/><line x1="19.5" y1="15.5" x2="14" y2="12.8"/>',
-        home: '<path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9.5z"/><path d="M12 11l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z"/>',
-        summary: '<rect x="4" y="4" width="16" height="16" rx="2"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="13" y2="13"/><line x1="8" y1="17" x2="11" y2="17"/>',
-        plane: '<path d="M21 3L3 10.5l7 2.8L13.5 21 21 3z"/><line x1="10" y1="13.3" x2="21" y2="3"/>',
+        emptychair: '<path d="M7 4v9h10"/><line x1="7" y1="13" x2="7" y2="20"/><line x1="17" y1="13" x2="17" y2="20"/><circle cx="15" cy="7.5" r="2.3"/>',
+        merge: '<circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 8v8"/><path d="M8 6c4 0 5 6 8 6"/><path d="M8 18c4 0 5-6 8-6"/>',
+        userx: '<circle cx="9.5" cy="8" r="3.5"/><path d="M3.5 19c0-3.2 2.7-5 6-5s6 1.8 6 5"/><line x1="17" y1="8" x2="21" y2="12"/><line x1="21" y1="8" x2="17" y2="12"/>',
         therapy: '<path d="M4 5h16v11H9l-5 4V5z"/><path d="M12 13.5s-3-1.8-3-3.7a1.7 1.7 0 0 1 3-1 1.7 1.7 0 0 1 3 1c0 1.9-3 3.7-3 3.7z"/>',
         media: '<rect x="3" y="5" width="18" height="14" rx="1.5"/><line x1="7" y1="5" x2="7" y2="19"/><line x1="17" y1="5" x2="17" y2="19"/><polygon points="10.5 9.5 15 12 10.5 14.5 10.5 9.5"/>',
+        quill: '<path d="M20 4c-5.5.5-9.5 3.5-12 8.5L6.5 18l5.5-1.5c5-2.5 8-6.5 8-12.5z"/><line x1="5" y1="19.5" x2="13" y2="11.5"/>',
+        page: '<path d="M6 3h9l4 4v14H6V3z"/><polyline points="15 3 15 7 19 7"/><line x1="9" y1="11" x2="16" y2="11"/><line x1="9" y1="14.5" x2="16" y2="14.5"/><line x1="9" y1="18" x2="13" y2="18"/>',
+        plane: '<path d="M21 3L3 10.5l7 2.8L13.5 21 21 3z"/><line x1="10" y1="13.3" x2="21" y2="3"/>',
         companion: '<rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="10.2" cy="12" r="2.7"/><circle cx="13.8" cy="12" r="2.7"/>',
         infinity: '<path d="M18.1 8.5c-2.2 0-3.8 2-6.1 3.5-2.3 1.5-3.9 3.5-6.1 3.5a3.5 3.5 0 1 1 0-7c2.2 0 3.8 2 6.1 3.5 2.3 1.5 3.9 3.5 6.1 3.5a3.5 3.5 0 1 0 0-7z"/>',
-        emptychair: '<path d="M7 4v9h10"/><line x1="7" y1="13" x2="7" y2="20"/><line x1="17" y1="13" x2="17" y2="20"/><circle cx="15" cy="7.5" r="2.3"/>',
+        dole: '<path d="M4 12h16a7 7 0 0 1-16 0z"/><line x1="8" y1="20" x2="16" y2="20"/><circle cx="12" cy="7" r="2.5"/>',
         custom: '<path d="M12 3l1.9 4.8L19 9.7l-4.2 3.3 1.3 5-4.1-2.8L7.9 18l1.3-5L5 9.7l5.1-1.9L12 3z"/>'
       };
 
       var BUILTIN_TILES = [
-        { id: '0', label: 'Drug discovery', clarifier: 'Designing molecules to cure disease and extend healthy lifespan', icon: 'dna' },
-        { id: '1', label: 'Space & sea bots', clarifier: 'Robotics pushing human presence into orbit, Mars, and deep oceans', icon: 'orbit' },
-        { id: '2', label: 'Fusion & materials', clarifier: 'Simulating plasma and new alloys to unlock abundant energy', icon: 'atom' },
-        { id: '3', label: 'Fertility & genetics', clarifier: 'Helping more families have healthy children', icon: 'cell' },
-        { id: '4', label: 'Brain interfaces', clarifier: 'Direct links restoring or expanding human capability', icon: 'wave' },
-        { id: '5', label: 'Math & science AI', clarifier: 'Finding proofs and hypotheses humans test and build on', icon: 'compass' },
-        { id: '6', label: 'Engineering CAD', clarifier: 'Exploring thousands of physical designs while a human engineer steers', icon: 'cube' },
-        { id: '7', label: 'Coding copilots', clarifier: 'AI drafts lines while you own the architecture and judgment', icon: 'code' },
-        { id: '8', label: 'Autonomous PR agents', clarifier: 'Agents writing and shipping production code nobody reviewed', icon: 'merge' },
-        { id: '9', label: 'Socratic tutors', clarifier: 'Personal coaches that push learners through hard problems', icon: 'book' },
-        { id: '10', label: 'AI essay writers', clarifier: 'Generating papers, emails, and arguments you never thought through', icon: 'page' },
-        { id: '11', label: 'Self-driving cars', clarifier: 'Handing daily driving over to autonomous vehicles', icon: 'wheel' },
-        { id: '12', label: 'Home chore bots', clarifier: 'Robots doing dishes, laundry, and repetitive domestic drudgery', icon: 'home' },
-        { id: '13', label: 'Meeting summaries', clarifier: 'Auto-digesting calls and docs so you skip reading or listening', icon: 'summary' },
-        { id: '14', label: 'AI sales SDRs', clarifier: 'Automated agents cold-emailing and pitching humans at scale', icon: 'plane' },
-        { id: '15', label: 'AI therapists', clarifier: 'Always-available models replacing human counsel and friction', icon: 'therapy' },
-        { id: '16', label: 'AI music & film', clarifier: 'Prompt-to-media entertainment generated on demand', icon: 'media' },
-        { id: '17', label: 'AI companions', clarifier: 'Synthetic friends and partners engineered to never push back', icon: 'companion' },
-        { id: '18', label: 'Algorithmic feeds', clarifier: 'Ranking engines tuned to keep you scrolling instead of choosing', icon: 'infinity' },
-        { id: '19', label: 'Zero-human startups', clarifier: 'Companies run end-to-end by agents with humans cut out', icon: 'emptychair' }
+        { id: '0', label: 'Cure aging', role: 'frontier', clarifier: 'AI-designed drugs pushing healthy human lifespan past 120', icon: 'dna' },
+        { id: '1', label: 'Mars & sea bots', role: 'frontier', clarifier: 'Robotics opening oceans, orbit, and new places to live', icon: 'orbit' },
+        { id: '2', label: 'Fusion & matter', role: 'frontier', clarifier: 'Simulating plasma and alloys to unlock abundant physical energy', icon: 'atom' },
+        { id: '3', label: 'Embryo selection', role: 'frontier', clarifier: 'Screening and fertility tech helping families have healthier kids', icon: 'cell' },
+        { id: '4', label: 'Brain implants', role: 'frontier', clarifier: 'Neural interfaces restoring or expanding human capability', icon: 'wave' },
+        { id: '5', label: 'Coding copilots', role: 'builder', clarifier: 'AI drafts lines while you own the architecture and judgment', icon: 'code' },
+        { id: '6', label: 'Socratic tutors', role: 'builder', clarifier: 'Relentless personal coaches pushing students through hard problems', icon: 'book' },
+        { id: '7', label: 'Drone swarms', role: 'contested', clarifier: 'Autonomous AI weapons and defense systems on the battlefield', icon: 'target' },
+        { id: '8', label: 'Self-driving cars', role: 'contested', clarifier: 'Handing daily driving over to autonomous fleets', icon: 'wheel' },
+        { id: '9', label: 'Zero-human startups', role: 'coasting', clarifier: 'Companies run end-to-end by agents with humans cut out', icon: 'emptychair' },
+        { id: '10', label: 'Vibe coding', role: 'coasting', clarifier: 'Prompting agents to ship production code nobody on the team read', icon: 'merge' },
+        { id: '11', label: 'Replacing junior devs', role: 'coasting', clarifier: 'Cutting entry-level engineers so nobody learns the craft', icon: 'userx' },
+        { id: '12', label: 'AI therapists', role: 'coasting', clarifier: '24/7 sycophantic models replacing human counsel and friction', icon: 'therapy' },
+        { id: '13', label: 'AI art & cinema', role: 'contested', clarifier: 'Prompt-to-entertainment music and films generated on demand', icon: 'media' },
+        { id: '14', label: 'AI ghostwriting your X', role: 'sedation', clarifier: 'Bots writing your posts, takes, and personality while you watch', icon: 'quill' },
+        { id: '15', label: 'AI doing homework', role: 'sedation', clarifier: 'Models writing papers so a generation never struggles through a thought', icon: 'page' },
+        { id: '16', label: 'AI texting your dates', role: 'sedation', clarifier: 'Letting an agent flirt, text, and handle intimacy for you', icon: 'plane' },
+        { id: '17', label: 'AI girlfriends', role: 'sedation', clarifier: 'Synthetic partners engineered to agree with you and never push back', icon: 'companion' },
+        { id: '18', label: 'Infinite AI slop', role: 'sedation', clarifier: 'Algorithmic feeds of endless generated video tuned to keep you numb', icon: 'infinity' },
+        { id: '19', label: 'UBI / AI dividend', role: 'sedation', clarifier: 'Machines do the work and a monthly check covers the rest', icon: 'dole' }
       ];
 
       var DEFAULT_INFO = 'Drag any tile into a tier, or click a tile then click a tier (or press S–F).';
@@ -972,6 +990,7 @@
       var trayBayEl = document.getElementById('tray-bay');
       var infoStripEl = document.getElementById('info-strip');
       var rankedCountEl = document.getElementById('ranked-count');
+      var verdictPillEl = document.getElementById('verdict-pill');
       var statusMsgEl = document.getElementById('status-msg');
       var customFormEl = document.getElementById('custom-form');
       var customInputEl = document.getElementById('custom-input');
@@ -991,7 +1010,6 @@
       var currentExport = null;
       var currentPreviewUrl = null;
       var lastFocusedEl = null;
-
       var statusTimer = null;
 
       function setStatus(msg) {
@@ -1006,7 +1024,7 @@
 
       function buildSvgString(iconKey) {
         var inner = ICONS[iconKey] || ICONS.custom;
-        return '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1C1A17" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + inner + '</svg>';
+        return '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F3EFE6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + inner + '</svg>';
       }
 
       function getAllTilesMap() {
@@ -1024,6 +1042,68 @@
           if (state.customTiles[j].id === id) return state.customTiles[j];
         }
         return null;
+      }
+
+      function computeVerdict() {
+        var allMap = getAllTilesMap();
+        var ranked = [];
+        ['S', 'A', 'B', 'C', 'D', 'F'].forEach(function (tId) {
+          state.zones[tId].forEach(function (id) {
+            var tile = allMap[id];
+            if (tile) ranked.push({ tier: tId, role: tile.role || 'custom' });
+          });
+        });
+
+        if (ranked.length < 3) return null;
+
+        var total = ranked.length;
+        var dfCount = 0;
+        var bcCount = 0;
+        var frontierTotal = 0;
+        var frontierLow = 0;
+        var frontierHigh = 0;
+        var sedationHigh = 0;
+        var coastingHigh = 0;
+        var sedationOrCoastingLow = 0;
+
+        ranked.forEach(function (item) {
+          var isHigh = item.tier === 'S' || item.tier === 'A';
+          var isMid = item.tier === 'B' || item.tier === 'C';
+          var isLow = item.tier === 'D' || item.tier === 'F';
+          var isCdf = item.tier === 'C' || isLow;
+
+          if (isLow) dfCount++;
+          if (isMid) bcCount++;
+
+          if (item.role === 'frontier') {
+            frontierTotal++;
+            if (isHigh) frontierHigh++;
+            if (isCdf) frontierLow++;
+          } else if (item.role === 'sedation') {
+            if (isHigh) sedationHigh++;
+            if (isLow) sedationOrCoastingLow++;
+          } else if (item.role === 'coasting') {
+            if (isHigh) coastingHigh++;
+            if (isLow) sedationOrCoastingLow++;
+          }
+        });
+
+        if (dfCount / total >= 0.65 && frontierTotal > 0 && frontierLow / frontierTotal >= 0.5) {
+          return { title: 'DOOMER PARALYSIS', sub: 'You fear the future more than you want to build it' };
+        }
+        if (sedationHigh >= 2) {
+          return { title: 'HAMMOCK ARCHITECT', sub: 'Bread, circuses, and zero friction' };
+        }
+        if (sedationHigh >= 1 || coastingHigh >= 2) {
+          return { title: 'COASTING TECHIE', sub: 'AI take the wheel' };
+        }
+        if (frontierHigh >= 2 && sedationOrCoastingLow >= 2 && sedationHigh === 0) {
+          return { title: 'NO GRAIN DOLES', sub: 'Humanist expansionist. Keep the stick' };
+        }
+        if (bcCount / total >= 0.6) {
+          return { title: 'MIDWIT HEDGER', sub: 'Safe takes. Pick a side' };
+        }
+        return { title: 'SPLIT VERDICT', sub: 'Half frontier, half autopilot' };
       }
 
       function resetToDefault() {
@@ -1076,6 +1156,7 @@
                 parsedCustom.push({
                   id: 'c' + parsedCustom.length,
                   label: decoded,
+                  role: 'custom',
                   clarifier: 'Custom AI application added to the board',
                   icon: 'custom',
                   isCustom: true
@@ -1333,6 +1414,16 @@
         var rankedCount = totalTiles - state.zones.unranked.length;
         rankedCountEl.textContent = rankedCount + ' / ' + totalTiles + ' ranked';
 
+        var verdict = computeVerdict();
+        if (verdict) {
+          verdictPillEl.textContent = 'VERDICT · ' + verdict.title;
+          verdictPillEl.title = verdict.sub;
+          verdictPillEl.hidden = false;
+        } else {
+          verdictPillEl.textContent = '';
+          verdictPillEl.hidden = true;
+        }
+
         boardEl.classList.toggle('has-selection', Boolean(state.selectedId));
         boardEl.textContent = '';
 
@@ -1341,7 +1432,7 @@
           row.className = 'tier-row';
 
           var rail = document.createElement('div');
-          rail.className = 'tier-rail';
+          rail.className = 'tier-rail' + (tier.id === 'F' ? ' is-f-tier' : '');
           rail.style.backgroundColor = tier.color;
           rail.title = tier.meaning;
           rail.setAttribute('aria-label', 'Tier ' + tier.id + ': ' + tier.label + ' — ' + tier.meaning);
@@ -1421,6 +1512,7 @@
         var newTile = {
           id: 'c' + nextIndex,
           label: raw,
+          role: 'custom',
           clarifier: 'Custom AI application added to the board',
           icon: 'custom',
           isCustom: true
@@ -1501,7 +1593,6 @@
             current = test;
           } else {
             if (current) lines.push(current);
-            // If a single long word exceeds maxWidth, keep it on its own line cleanly
             current = word;
           }
         }
@@ -1584,36 +1675,77 @@
         var ctx = canvas.getContext('2d');
         ctx.scale(SCALE, SCALE);
 
-        // Warm parchment background
-        ctx.fillStyle = '#FBF9F5';
+        // Darkroom charcoal ground + subtle procedural film grain
+        ctx.fillStyle = '#0D0C0A';
         ctx.fillRect(0, 0, W, H);
 
-        // Airy editorial masthead
-        ctx.textBaseline = 'top';
-        ctx.fillStyle = '#9A3B1E';
-        ctx.font = '600 12.5px Inter, system-ui, sans-serif';
-        ctx.fillText('PRINCEPS', PAD_X, 30);
+        var seed = 1337;
+        ctx.fillStyle = 'rgba(243, 239, 230, 0.025)';
+        for (var g = 0; g < 1800; g++) {
+          seed = (seed * 1664525 + 1013904223) >>> 0;
+          var gx = seed % W;
+          seed = (seed * 1664525 + 1013904223) >>> 0;
+          var gy = seed % H;
+          ctx.fillRect(gx, gy, 1.5, 1.5);
+        }
 
-        ctx.fillStyle = '#1C1A17';
+        // Masthead
+        ctx.textBaseline = 'top';
+        ctx.fillStyle = '#C83E1D';
+        ctx.font = '600 12.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.fillText('PRINCEPS // AI AGENCY', PAD_X, 30);
+
+        ctx.fillStyle = '#F3EFE6';
         ctx.font = '600 34px Newsreader, Georgia, serif';
         ctx.fillText('The AI Agency Tier List', PAD_X, 50);
 
-        ctx.fillStyle = '#5C574F';
-        ctx.font = '400 16px Inter, system-ui, sans-serif';
-        ctx.fillText('Does it expand what humans can do, or does it do it for them?', PAD_X, 94);
+        ctx.fillStyle = '#9F988C';
+        ctx.font = '400 15.5px Inter, system-ui, sans-serif';
+        ctx.fillText('Half of tech is quietly building a hammock. Show where you draw the line.', PAD_X, 94);
 
-        // Subtle masthead hairline
+        // Top-right tilted red rubber verdict stamp
+        var verdict = computeVerdict();
+        if (verdict) {
+          ctx.save();
+          var stampW = 245;
+          var stampH = 68;
+          var stampX = W - PAD_X - stampW;
+          var stampY = 26;
+          ctx.translate(stampX + stampW / 2, stampY + stampH / 2);
+          ctx.rotate(-3.5 * Math.PI / 180);
+
+          ctx.fillStyle = 'rgba(200, 62, 29, 0.12)';
+          drawRoundedRect(ctx, -stampW / 2, -stampH / 2, stampW, stampH, 3);
+          ctx.fill();
+
+          ctx.strokeStyle = '#C83E1D';
+          ctx.lineWidth = 2;
+          drawRoundedRect(ctx, -stampW / 2, -stampH / 2, stampW, stampH, 3);
+          ctx.stroke();
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#C83E1D';
+          ctx.font = '600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+          ctx.fillText('VERDICT', 0, -stampH / 2 + 12);
+
+          ctx.fillStyle = '#E05330';
+          ctx.font = '700 17px ui-monospace, SFMono-Regular, Menlo, monospace';
+          ctx.fillText(verdict.title, 0, -stampH / 2 + 32);
+          ctx.restore();
+        }
+
+        // Masthead hairline
         var boardX = PAD_X;
         var boardY = HEADER_H;
         var boardW = W - PAD_X * 2;
-        ctx.fillStyle = '#E2DBCF';
+        ctx.fillStyle = 'rgba(243, 239, 230, 0.14)';
         ctx.fillRect(PAD_X, 124, boardW, 1);
 
         var curY = boardY;
         TIERS.forEach(function (tier, idx) {
           var rh = rowHeights[idx];
 
-          // Clip each tier row as an 8px rounded floating band
+          // Clip each tier row as an 8px rounded floating darkroom band
           ctx.save();
           drawRoundedRect(ctx, boardX, curY, boardW, rh, 8);
           ctx.clip();
@@ -1622,19 +1754,25 @@
           ctx.fillStyle = tier.color;
           ctx.fillRect(boardX, curY, RAIL_W, rh);
 
+          // Oxblood accent strip on dark F rail
+          if (tier.id === 'F') {
+            ctx.fillStyle = '#C83E1D';
+            ctx.fillRect(boardX, curY, 4, rh);
+          }
+
           // Right bay
-          ctx.fillStyle = '#F3EEE5';
+          ctx.fillStyle = '#151411';
           ctx.fillRect(boardX + RAIL_W, curY, BAY_W, rh);
           ctx.restore();
 
           // Hairline border around the floating tier band
-          ctx.strokeStyle = 'rgba(28, 26, 23, 0.08)';
+          ctx.strokeStyle = 'rgba(243, 239, 230, 0.12)';
           ctx.lineWidth = 1;
           drawRoundedRect(ctx, boardX + 0.5, curY + 0.5, boardW - 1, rh - 1, 8);
           ctx.stroke();
 
           // Rail text
-          ctx.fillStyle = '#FBF9F5';
+          ctx.fillStyle = '#F3EFE6';
           var labelFont = '500 13px Inter, system-ui, sans-serif';
           ctx.font = labelFont;
           var labelLines = wrapCanvasText(ctx, tier.label, RAIL_W - 32);
@@ -1659,17 +1797,16 @@
             var tx = boardX + RAIL_W + BAY_PAD + col * (TILE_W + GAP);
             var ty = curY + BAY_PAD + rowNum * (TILE_H + GAP);
 
-            // Soft shadow + white rounded tile card
             ctx.save();
-            ctx.shadowColor = 'rgba(28, 26, 23, 0.06)';
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.32)';
             ctx.shadowBlur = 4;
             ctx.shadowOffsetY = 1;
-            ctx.fillStyle = '#FFFFFF';
+            ctx.fillStyle = '#1E1C18';
             drawRoundedRect(ctx, tx, ty, TILE_W, TILE_H, 6);
             ctx.fill();
             ctx.restore();
 
-            ctx.strokeStyle = '#E2DBCF';
+            ctx.strokeStyle = 'rgba(243, 239, 230, 0.14)';
             ctx.lineWidth = 1;
             drawRoundedRect(ctx, tx + 0.5, ty + 0.5, TILE_W - 1, TILE_H - 1, 6);
             ctx.stroke();
@@ -1679,7 +1816,7 @@
               ctx.drawImage(img, tx + (TILE_W - 24) / 2, ty + 12, 24, 24);
             }
 
-            ctx.fillStyle = '#1C1A17';
+            ctx.fillStyle = '#F3EFE6';
             ctx.font = '600 11.5px Inter, system-ui, sans-serif';
             ctx.textAlign = 'center';
             var tileLines = wrapCanvasText(ctx, tile.label, TILE_W - 12).slice(0, 2);
@@ -1696,15 +1833,15 @@
 
         // Footer rule & watermark
         var footerY = boardY + boardH + 20;
-        ctx.fillStyle = '#E2DBCF';
+        ctx.fillStyle = 'rgba(243, 239, 230, 0.14)';
         ctx.fillRect(PAD_X, footerY, boardW, 1);
 
-        ctx.fillStyle = '#5C574F';
+        ctx.fillStyle = '#9F988C';
         ctx.font = '400 13.5px Inter, system-ui, sans-serif';
         ctx.fillText('does this expand what humans can do, or does it do it for them?', PAD_X, footerY + 18);
 
         ctx.textAlign = 'right';
-        ctx.fillStyle = '#1C1A17';
+        ctx.fillStyle = '#F3EFE6';
         ctx.font = '600 13.5px Inter, system-ui, sans-serif';
         ctx.fillText('princeps · dinoilievski.com/ai-tiers', W - PAD_X, footerY + 18);
         ctx.textAlign = 'left';
@@ -1740,17 +1877,26 @@
           }
         });
 
-        var lines = [];
+        var blocks = [];
+        var verdict = computeVerdict();
+        if (verdict) {
+          blocks.push('verdict: ' + verdict.title.toLowerCase());
+        }
+
+        var tierLines = [];
         if (nonEmpty.length === 1) {
-          lines.push(nonEmpty[0]);
+          tierLines.push(nonEmpty[0]);
         } else if (nonEmpty.length >= 2) {
-          lines.push(nonEmpty[0]);
-          lines.push(nonEmpty[nonEmpty.length - 1]);
+          tierLines.push(nonEmpty[0]);
+          tierLines.push(nonEmpty[nonEmpty.length - 1]);
+        }
+        if (tierLines.length > 0) {
+          blocks.push(tierLines.join('\n'));
         }
 
         var shareUrl = getCanonicalShareUrl(hash);
-        var tweetText = lines.length > 0 ? lines.join('\n') + '\n\n' + shareUrl : shareUrl;
-        return 'https://x.com/intent/tweet?text=' + encodeURIComponent(tweetText);
+        blocks.push(shareUrl);
+        return 'https://x.com/intent/tweet?text=' + encodeURIComponent(blocks.join('\n\n'));
       }
 
       function triggerBoardDownload(exp) {
@@ -1843,7 +1989,6 @@
           modalXLink.href = buildXIntentUrl(newHash);
           modalStatusEl.textContent = 'esc to close';
 
-          // Native share button only when OS supports file sharing
           var canNativeFileShare = false;
           if (exp.blob && navigator.canShare && typeof File === 'function') {
             try {
@@ -1925,7 +2070,7 @@
             title: 'The AI Agency Tier List',
             url: getCanonicalShareUrl(encodeHash())
           });
-          modalStatusEl.textContent = 'Shared.';
+          modalStatusEl.textContent = 'shared';
         } catch (e) {
           // Ignore user cancel
         }
