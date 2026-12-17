@@ -12,6 +12,16 @@
       "source": "/writing/the-princeps-thesis.html",
       "destination": "/writing/no-grain-doles.html",
       "permanent": true
+    },
+    {
+      "source": "/ai-tiers",
+      "destination": "https://ai-hammock.vercel.app/",
+      "permanent": true
+    },
+    {
+      "source": "/ai-tiers/",
+      "destination": "https://ai-hammock.vercel.app/",
+      "permanent": true
     }
   ]
 }
